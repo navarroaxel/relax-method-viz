@@ -4,7 +4,7 @@ import { TeoriaPage } from "../magnetismo-teoria/TeoriaPage";
 import { CARDS, ORDER_EXERCISES, PAIR_SETS } from "./content";
 
 export const metadata: Metadata = {
-  title: "Teoría de electrostática — repaso para el parcial",
+  title: "Teoría de electrostática",
   description:
     "Resumen, tarjetas, deducciones para ordenar y ejercicios de emparejar para memorizar los postulados del campo electrostático.",
 };
@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <TeoriaPage
       deck={{
-        title: "Teoría de electrostática — repaso para el parcial",
+        title: "Teoría de electrostática",
         intro:
           "Estudio activo de los postulados y deducciones de electrostática de la cátedra Teoría de los Campos (TdC 1P).",
         cards: CARDS,
