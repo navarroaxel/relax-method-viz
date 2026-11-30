@@ -108,7 +108,6 @@ const ES = {
   "credits.teachers": "Docentes",
   "credits.full_professor": "Profesor Titular",
   "credits.lab_head": "Jefe de Trabajos Prácticos",
-  "credits.members": "Integrantes del grupo",
 
   "dialog.title": "Guardar / Cargar geometría",
   "dialog.name_placeholder": "Nombre",
@@ -261,7 +260,6 @@ const EN: Record<TranslationKey, string> = {
   "credits.teachers": "Teachers",
   "credits.full_professor": "Full Professor",
   "credits.lab_head": "Lab Instructor",
-  "credits.members": "Group members",
 
   "dialog.title": "Save / Load geometry",
   "dialog.name_placeholder": "Name",
