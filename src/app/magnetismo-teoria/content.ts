@@ -1114,3 +1114,17 @@ export const QUIZ: QuizQuestion[] = [
       "Divergencia = fuentes escalares; el rotor de $\\vec E$ lo gobierna Faraday.",
   },
 ];
+
+export interface Deck {
+  title: string;
+  intro: string;
+  cards: Card[];
+  quiz: QuizQuestion[];
+  orders: OrderExercise[];
+  pairSets: PairSet[];
+  /** Clave de `localStorage` donde se guarda el progreso de este mazo. */
+  storageKey: string;
+  /** Enlace opcional a la otra parte de la teoría. */
+  siblingHref?: string;
+  siblingLabel?: string;
+}

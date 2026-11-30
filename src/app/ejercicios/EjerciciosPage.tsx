@@ -24,13 +24,17 @@ type Group = Exercise["group"];
 
 /** Los de la guía llevan su número: «#32 Autoinductancia…». */
 function chipLabel(e: Exercise): string {
-  const num = e.group !== "parciales" ? /^g(\d+)$/.exec(e.id)?.[1] : undefined;
+  const num =
+    e.group === "guia" || e.group === "guia1"
+      ? /^g(\d+)$/.exec(e.id)?.[1]
+      : undefined;
   return num ? `#${num} ${e.title}` : e.title;
 }
 
 const GROUPS: { id: Group; label: string }[] = [
   { id: "guia1", label: "Guía (1 al 24)" },
   { id: "guia", label: "Guía (25 en adelante)" },
+  { id: "parciales1", label: "Parciales 1P" },
   { id: "parciales", label: "Parciales 2P" },
 ];
 

@@ -33,6 +33,7 @@ import {
 import type { Step } from "../magnetismo-teoria/content";
 
 import { GUIA1 } from "./exercisesGuia1";
+import { PARCIALES1 } from "./exercisesParciales1";
 
 export type Params = Record<string, number>;
 
@@ -54,7 +55,7 @@ export interface Strategy {
 
 export interface Exercise {
   id: string;
-  group: "parciales" | "guia" | "guia1";
+  group: "parciales" | "parciales1" | "guia" | "guia1";
   source: string;
   title: string;
   /** Aviso sobre diferencias con el PDF o datos que no son del enunciado original. */
@@ -1597,4 +1598,4 @@ const BASE: Exercise[] = [
   },
 ];
 
-export const EXERCISES: Exercise[] = [...BASE, ...GUIA1];
+export const EXERCISES: Exercise[] = [...BASE, ...GUIA1, ...PARCIALES1];
