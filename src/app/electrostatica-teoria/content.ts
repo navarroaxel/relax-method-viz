@@ -92,7 +92,7 @@ export const CARDS: Card[] = [
       },
       {
         hint: "Diferencia de potencial",
-        tex: r`V_a-V_b=-\int_a^b\vec E\cdot d\vec l`,
+        tex: r`V_a-V_b=\int_a^b\vec E\cdot d\vec l`,
       },
       {
         hint: "Desplazamiento sobre una equipotencial",
@@ -121,7 +121,7 @@ export const CARDS: Card[] = [
       },
       {
         hint: "Reemplazo: ecuación de Poisson",
-        tex: r`\nabla\cdot(-\nabla V)=\nabla^2V=-\frac{\rho_v}{\varepsilon}`,
+        tex: r`\nabla\cdot(-\nabla V)=-\nabla^2V=\frac{\rho_v}{\varepsilon}\;\Rightarrow\;\nabla^2V=-\frac{\rho_v}{\varepsilon}`,
       },
       {
         hint: "Región sin carga",
