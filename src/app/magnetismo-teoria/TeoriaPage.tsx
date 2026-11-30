@@ -698,7 +698,7 @@ function TeoriaContent() {
   const { getBoxes, getServerBoxes, saveBoxes, subscribeBoxes } =
     getProgressStore(deck.storageKey);
   const boxes = useSyncExternalStore(subscribeBoxes, getBoxes, getServerBoxes);
-  const [mode, setMode] = useState<Mode>("cards");
+  const [mode, setMode] = useState<Mode>("summary");
   const modes = MODES.filter(
     (m) =>
       m.id === "summary" ||
