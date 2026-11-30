@@ -89,12 +89,12 @@ function BoxBadge({ box }: { box: number }) {
 }
 
 function Flashcards({ boxes }: { boxes: Boxes }) {
-  const { cards: CARDS, storageKey } = useDeck();
+  const { cards, storageKey } = useDeck();
   const { saveBoxes } = getProgressStore(storageKey);
-  const ids = useMemo(() => CARDS.map((c) => c.id), [CARDS]);
+  const ids = useMemo(() => cards.map((c) => c.id), [cards]);
   const [currentId, setCurrentId] = useState(ids[0] ?? "");
   const [revealed, setRevealed] = useState(0);
-  const card = CARDS.find((c) => c.id === currentId) ?? CARDS[0];
+  const card = cards.find((c) => c.id === currentId) ?? cards[0];
 
   const jump = useCallback((id: string) => {
     setCurrentId(id);
@@ -138,7 +138,7 @@ function Flashcards({ boxes }: { boxes: Boxes }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-1.5">
-        {CARDS.map((c) => (
+        {cards.map((c) => (
           <button
             key={c.id}
             type="button"
@@ -475,7 +475,7 @@ function MatchGame({ set }: { set: PairSet }) {
 const QUIZ_LENGTH = 10;
 
 function Quiz({ boxes }: { boxes: Boxes }) {
-  const { cards: CARDS, quiz: QUIZ, storageKey } = useDeck();
+  const { cards, quiz, storageKey } = useDeck();
   const { saveBoxes } = getProgressStore(storageKey);
   const [seed, setSeed] = useState(1);
   // Los niveles al empezar la ronda: fallar no reordena las preguntas restantes.
@@ -487,7 +487,7 @@ function Quiz({ boxes }: { boxes: Boxes }) {
 
   const questions = useMemo(
     () =>
-      shuffleSeeded(QUIZ, seed * 104729)
+      shuffleSeeded(quiz, seed * 104729)
         .map((q, i) => ({ q, i }))
         .sort(
           (a, b) =>
@@ -496,7 +496,7 @@ function Quiz({ boxes }: { boxes: Boxes }) {
         )
         .slice(0, QUIZ_LENGTH)
         .map(({ q }) => q),
-    [seed, startBoxes, QUIZ],
+    [seed, startBoxes, quiz],
   );
   const question = questions[index];
   const options = useMemo(
@@ -574,7 +574,7 @@ function Quiz({ boxes }: { boxes: Boxes }) {
           <div className={BODY}>
             A repasar:{" "}
             {failed
-              .map((id) => CARDS.find((c) => c.id === id)?.title ?? id)
+              .map((id) => cards.find((c) => c.id === id)?.title ?? id)
               .join(" · ")}
             . Ya bajaron de nivel en las tarjetas.
           </div>
@@ -692,7 +692,7 @@ export function TeoriaPage({ deck }: { deck: Deck }) {
 
 function TeoriaContent() {
   const deck = useDeck();
-  const { cards: CARDS, orders: ORDER_EXERCISES, pairSets: PAIR_SETS } = deck;
+  const { cards, orders, pairSets } = deck;
   const { getBoxes, getServerBoxes, saveBoxes, subscribeBoxes } =
     getProgressStore(deck.storageKey);
   const boxes = useSyncExternalStore(subscribeBoxes, getBoxes, getServerBoxes);
@@ -702,18 +702,17 @@ function TeoriaContent() {
       m.id === "summary" ||
       m.id === "cards" ||
       (m.id === "quiz" && deck.quiz.length > 0) ||
-      (m.id === "order" && ORDER_EXERCISES.length > 0) ||
-      (m.id === "match" && PAIR_SETS.length > 0),
+      (m.id === "order" && orders.length > 0) ||
+      (m.id === "match" && pairSets.length > 0),
   );
-  const [orderId, setOrderId] = useState(ORDER_EXERCISES[0]?.id ?? "");
-  const [pairId, setPairId] = useState(PAIR_SETS[0]?.id ?? "");
+  const [orderId, setOrderId] = useState(orders[0]?.id ?? "");
+  const [pairId, setPairId] = useState(pairSets[0]?.id ?? "");
 
-  const ids = useMemo(() => CARDS.map((c) => c.id), [CARDS]);
+  const ids = useMemo(() => cards.map((c) => c.id), [cards]);
   const mastered = countMastered(ids, boxes);
   const current = modes.find((m) => m.id === mode);
-  const exercise =
-    ORDER_EXERCISES.find((e) => e.id === orderId) ?? ORDER_EXERCISES[0];
-  const pairSet = PAIR_SETS.find((p) => p.id === pairId) ?? PAIR_SETS[0];
+  const exercise = orders.find((e) => e.id === orderId) ?? orders[0];
+  const pairSet = pairSets.find((p) => p.id === pairId) ?? pairSets[0];
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-3 p-4">
@@ -731,11 +730,11 @@ function TeoriaContent() {
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
             <div
               className="h-full bg-green-500 transition-all"
-              style={{ width: `${(mastered / CARDS.length) * 100}%` }}
+              style={{ width: `${(mastered / cards.length) * 100}%` }}
             />
           </div>
           <span className="text-xs text-zinc-500 dark:text-zinc-400">
-            {mastered}/{CARDS.length} dominadas
+            {mastered}/{cards.length} dominadas
           </span>
           {Object.keys(boxes).length > 0 && (
             <button
@@ -771,18 +770,14 @@ function TeoriaContent() {
       {mode === "cards" && <Flashcards boxes={boxes} />}
       {mode === "order" && exercise && (
         <>
-          <Picker
-            items={ORDER_EXERCISES}
-            value={exercise.id}
-            onChange={setOrderId}
-          />
+          <Picker items={orders} value={exercise.id} onChange={setOrderId} />
           <OrderGame key={exercise.id} exercise={exercise} />
         </>
       )}
       {mode === "quiz" && <Quiz boxes={boxes} />}
       {mode === "match" && pairSet && (
         <>
-          <Picker items={PAIR_SETS} value={pairSet.id} onChange={setPairId} />
+          <Picker items={pairSets} value={pairSet.id} onChange={setPairId} />
           <MatchGame key={pairSet.id} set={pairSet} />
         </>
       )}

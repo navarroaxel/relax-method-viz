@@ -16,6 +16,14 @@ const n = (x: number) => texNum(x);
 const pick = <X>(rand: () => number, xs: readonly X[]): X =>
   xs[Math.floor(rand() * xs.length)] as X;
 
+/** Radio mínimo del ejercicio HVDC; los datos de `vary` siempre tienen solución. */
+function hvdcRadius(v: number, h: number, eMax: number): number {
+  const a = minLineRadius(v, h, eMax);
+  if (a === null)
+    throw new Error("p1-radio-hvdc: sin solución para esos datos");
+  return a;
+}
+
 /** Ejercicios de los parciales de 1P (electrostática) que no están en la guía. */
 export const PARCIALES1: Exercise[] = [
   {
@@ -104,7 +112,7 @@ export const PARCIALES1: Exercise[] = [
     fields: (p) => {
       const v = (p.V ?? 0) * 1e3;
       const h = p.h ?? 1;
-      const a = minLineRadius(v, h, (p.Em ?? 1) * 1e6) ?? NaN;
+      const a = hvdcRadius(v, h, (p.Em ?? 1) * 1e6);
       return [
         { label: "a_min", unit: "mm", value: a * 1e3 },
         { label: "ρ_L", unit: "µC/m", value: lineChargePerM(v, a, h) * 1e6 },
@@ -114,7 +122,7 @@ export const PARCIALES1: Exercise[] = [
       const v = (p.V ?? 0) * 1e3;
       const h = p.h ?? 1;
       const eMax = (p.Em ?? 1) * 1e6;
-      const a = minLineRadius(v, h, eMax) ?? NaN;
+      const a = hvdcRadius(v, h, eMax);
       return [
         {
           hint: "Potencial de la línea con su imagen",
