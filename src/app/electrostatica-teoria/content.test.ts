@@ -1,7 +1,7 @@
 import katex from "katex";
 import { describe, expect, it } from "vitest";
 
-import { CARDS, ORDER_EXERCISES, PAIR_SETS } from "./content";
+import { CARDS, ORDER_EXERCISES, PAIR_SETS, QUIZ } from "./content";
 
 const balanced = (s: string) => (s.match(/\$/g)?.length ?? 0) % 2 === 0;
 
@@ -31,6 +31,21 @@ describe("teoría de electrostática", () => {
     }
   });
 
+  it("el quiz referencia tarjetas existentes y tiene 4 opciones distintas", () => {
+    const cards = new Set(CARDS.map((c) => c.id));
+    expect(new Set(QUIZ.map((q) => q.id)).size).toBe(QUIZ.length);
+    for (const q of QUIZ) {
+      expect(cards.has(q.cardId), q.id).toBe(true);
+      expect(q.options, q.id).toHaveLength(4);
+      const keys = q.options.map((o) => o.tex ?? o.text ?? "");
+      expect(
+        keys.every((k) => k.length > 0),
+        q.id,
+      ).toBe(true);
+      expect(new Set(keys).size, q.id).toBe(4);
+    }
+  });
+
   it("todo el texto tiene `$` balanceados y todo el TeX compila", () => {
     const texts: string[] = [];
     const tex: string[] = [];
@@ -45,6 +60,13 @@ describe("teoría de electrostática", () => {
       for (const i of o.items) {
         texts.push(i.why);
         tex.push(i.tex);
+      }
+    }
+    for (const q of QUIZ) {
+      texts.push(q.prompt, q.explain);
+      for (const o of q.options) {
+        if (o.tex) tex.push(o.tex);
+        else texts.push(o.text ?? "");
       }
     }
     for (const p of PAIR_SETS) {

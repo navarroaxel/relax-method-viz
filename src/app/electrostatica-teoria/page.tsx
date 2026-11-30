@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { TeoriaPage } from "../magnetismo-teoria/TeoriaPage";
-import { CARDS, ORDER_EXERCISES, PAIR_SETS } from "./content";
+import { CARDS, ORDER_EXERCISES, PAIR_SETS, QUIZ } from "./content";
 
 export const metadata: Metadata = {
   title: "Teoría de electrostática",
@@ -17,7 +17,7 @@ export default function Page() {
         intro:
           "Estudio activo de los postulados y deducciones de electrostática de la cátedra Teoría de los Campos (TdC 1P).",
         cards: CARDS,
-        quiz: [],
+        quiz: QUIZ,
         orders: ORDER_EXERCISES,
         pairSets: PAIR_SETS,
         storageKey: "relax-viz:teoria1p-boxes",
