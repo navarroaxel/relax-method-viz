@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   createContext,
   useCallback,
@@ -748,28 +747,6 @@ function TeoriaContent() {
               reiniciar progreso
             </button>
           )}
-        </div>
-        <div className="flex gap-4">
-          <Link
-            href="/ejercicios"
-            className="text-xs text-blue-700 hover:underline dark:text-blue-400"
-          >
-            Ejercicios de parciales y guía →
-          </Link>
-          {deck.siblingHref && (
-            <Link
-              href={deck.siblingHref}
-              className="text-xs text-blue-700 hover:underline dark:text-blue-400"
-            >
-              {deck.siblingLabel}
-            </Link>
-          )}
-          <Link
-            href="/"
-            className="text-xs text-blue-700 hover:underline dark:text-blue-400"
-          >
-            ← Volver al simulador
-          </Link>
         </div>
       </header>
 

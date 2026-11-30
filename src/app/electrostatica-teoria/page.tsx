@@ -21,8 +21,6 @@ export default function Page() {
         orders: ORDER_EXERCISES,
         pairSets: PAIR_SETS,
         storageKey: "relax-viz:teoria1p-boxes",
-        siblingHref: "/magnetismo-teoria",
-        siblingLabel: "Teoría de magnetismo (TdC 2P) →",
       }}
     />
   );

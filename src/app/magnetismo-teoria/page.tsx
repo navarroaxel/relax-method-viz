@@ -21,8 +21,6 @@ export default function Page() {
         orders: ORDER_EXERCISES,
         pairSets: PAIR_SETS,
         storageKey: "relax-viz:teoria-boxes",
-        siblingHref: "/electrostatica-teoria",
-        siblingLabel: "Teoría de electrostática (TdC 1P) →",
       }}
     />
   );

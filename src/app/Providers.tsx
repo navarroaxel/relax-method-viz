@@ -1,7 +1,13 @@
 "use client";
 
+import { SiteNav } from "@/components/SiteNav";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  return <LanguageProvider>{children}</LanguageProvider>;
+  return (
+    <LanguageProvider>
+      <SiteNav />
+      {children}
+    </LanguageProvider>
+  );
 }

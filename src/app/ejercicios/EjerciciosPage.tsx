@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { GitHubLink } from "@/components/GitHubLink";
@@ -299,20 +298,6 @@ export function EjerciciosPage() {
           resueltos). Cambiá los datos para no memorizar la cuenta: resolvelo,
           comprobá el resultado y mirá la resolución paso a paso.
         </p>
-        <div className="flex gap-4">
-          <Link
-            href="/magnetismo-teoria"
-            className="text-xs text-blue-700 hover:underline dark:text-blue-400"
-          >
-            ← Teoría: tarjetas y quiz
-          </Link>
-          <Link
-            href="/"
-            className="text-xs text-blue-700 hover:underline dark:text-blue-400"
-          >
-            Volver al simulador
-          </Link>
-        </div>
       </header>
 
       <nav className="flex gap-1 border-b border-zinc-200 dark:border-zinc-700">

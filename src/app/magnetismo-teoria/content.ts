@@ -1124,7 +1124,4 @@ export interface Deck {
   pairSets: PairSet[];
   /** Clave de `localStorage` donde se guarda el progreso de este mazo. */
   storageKey: string;
-  /** Enlace opcional a la otra parte de la teoría. */
-  siblingHref?: string;
-  siblingLabel?: string;
 }
