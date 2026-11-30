@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import {
+  createContext,
   useCallback,
+  useContext,
   useEffect,
   useMemo,
   useState,
@@ -10,7 +11,6 @@ import {
 } from "react";
 
 import { GitHubLink } from "@/components/GitHubLink";
-import { ProjectCredits } from "@/components/ProjectCredits";
 import {
   countMastered,
   type Grade,
@@ -20,22 +20,17 @@ import {
   shuffleSeeded,
 } from "@/lib/teoriaStudy";
 
-import {
-  CARDS,
-  ORDER_EXERCISES,
-  QUIZ,
-  PAIR_SETS,
-  type OrderExercise,
-  type PairSet,
-} from "./content";
-import {
-  getBoxes,
-  getServerBoxes,
-  saveBoxes,
-  subscribeBoxes,
-  type Boxes,
-} from "./progressStore";
+import type { Deck, OrderExercise, PairSet } from "./content";
+import { type Boxes, getProgressStore } from "./progressStore";
 import { Rich, Tex } from "./Tex";
+
+const DeckContext = createContext<Deck | null>(null);
+
+function useDeck(): Deck {
+  const deck = useContext(DeckContext);
+  if (!deck) throw new Error("TeoriaPage: falta el Deck");
+  return deck;
+}
 
 const CARD =
   "rounded-md border border-zinc-200 bg-white p-3 dark:border-zinc-700 dark:bg-zinc-900";
@@ -45,9 +40,14 @@ const BTN_PRIMARY =
   "rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-40";
 const BODY = "text-sm leading-relaxed text-zinc-600 dark:text-zinc-300";
 
-type Mode = "cards" | "quiz" | "order" | "match";
+type Mode = "summary" | "cards" | "quiz" | "order" | "match";
 
 const MODES: { id: Mode; label: string; help: string }[] = [
+  {
+    id: "summary",
+    label: "Resumen",
+    help: "Todos los enunciados con su resolución completa, para leer o imprimir. Para practicar de memoria usá las tarjetas.",
+  },
   {
     id: "cards",
     label: "Tarjetas",
@@ -89,10 +89,12 @@ function BoxBadge({ box }: { box: number }) {
 }
 
 function Flashcards({ boxes }: { boxes: Boxes }) {
-  const ids = useMemo(() => CARDS.map((c) => c.id), []);
+  const { cards, storageKey } = useDeck();
+  const { saveBoxes } = getProgressStore(storageKey);
+  const ids = useMemo(() => cards.map((c) => c.id), [cards]);
   const [currentId, setCurrentId] = useState(ids[0] ?? "");
   const [revealed, setRevealed] = useState(0);
-  const card = CARDS.find((c) => c.id === currentId) ?? CARDS[0];
+  const card = cards.find((c) => c.id === currentId) ?? cards[0];
 
   const jump = useCallback((id: string) => {
     setCurrentId(id);
@@ -106,7 +108,7 @@ function Flashcards({ boxes }: { boxes: Boxes }) {
       saveBoxes(next);
       jump(pickNextCard(ids, next, card.id, Math.random) ?? card.id);
     },
-    [boxes, card, ids, jump],
+    [boxes, card, ids, jump, saveBoxes],
   );
 
   const total = card?.steps.length ?? 0;
@@ -136,7 +138,7 @@ function Flashcards({ boxes }: { boxes: Boxes }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-1.5">
-        {CARDS.map((c) => (
+        {cards.map((c) => (
           <button
             key={c.id}
             type="button"
@@ -246,6 +248,36 @@ function Flashcards({ boxes }: { boxes: Boxes }) {
           </div>
         )}
       </section>
+    </div>
+  );
+}
+
+function Summary() {
+  const { cards } = useDeck();
+  return (
+    <div className="flex flex-col gap-3">
+      {cards.map((c) => (
+        <section key={c.id} className={`${CARD} flex flex-col gap-2`}>
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+            {c.question}
+          </h2>
+          <ol className="flex flex-col gap-2">
+            {c.steps.map((st, i) => (
+              <li key={i}>
+                <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                  {i + 1}. <Rich text={st.hint} />
+                </div>
+                {st.tex && <Tex tex={st.tex} block />}
+                {st.body && (
+                  <p className={BODY}>
+                    <Rich text={st.body} />
+                  </p>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
     </div>
   );
 }
@@ -443,6 +475,8 @@ function MatchGame({ set }: { set: PairSet }) {
 const QUIZ_LENGTH = 10;
 
 function Quiz({ boxes }: { boxes: Boxes }) {
+  const { cards, quiz, storageKey } = useDeck();
+  const { saveBoxes } = getProgressStore(storageKey);
   const [seed, setSeed] = useState(1);
   // Los niveles al empezar la ronda: fallar no reordena las preguntas restantes.
   const [startBoxes, setStartBoxes] = useState(boxes);
@@ -453,7 +487,7 @@ function Quiz({ boxes }: { boxes: Boxes }) {
 
   const questions = useMemo(
     () =>
-      shuffleSeeded(QUIZ, seed * 104729)
+      shuffleSeeded(quiz, seed * 104729)
         .map((q, i) => ({ q, i }))
         .sort(
           (a, b) =>
@@ -462,7 +496,7 @@ function Quiz({ boxes }: { boxes: Boxes }) {
         )
         .slice(0, QUIZ_LENGTH)
         .map(({ q }) => q),
-    [seed, startBoxes],
+    [seed, startBoxes, quiz],
   );
   const question = questions[index];
   const options = useMemo(
@@ -494,7 +528,7 @@ function Quiz({ boxes }: { boxes: Boxes }) {
         });
       }
     },
-    [boxes, picked, question],
+    [boxes, picked, question, saveBoxes],
   );
   const next = useCallback(() => {
     setIndex((n) => n + 1);
@@ -540,7 +574,7 @@ function Quiz({ boxes }: { boxes: Boxes }) {
           <div className={BODY}>
             A repasar:{" "}
             {failed
-              .map((id) => CARDS.find((c) => c.id === id)?.title ?? id)
+              .map((id) => cards.find((c) => c.id === id)?.title ?? id)
               .join(" · ")}
             . Ya bajaron de nivel en las tarjetas.
           </div>
@@ -648,42 +682,59 @@ function Picker<T extends { id: string; title: string }>({
   );
 }
 
-export function TeoriaPage() {
-  const boxes = useSyncExternalStore(subscribeBoxes, getBoxes, getServerBoxes);
-  const [mode, setMode] = useState<Mode>("cards");
-  const [orderId, setOrderId] = useState(ORDER_EXERCISES[0]?.id ?? "");
-  const [pairId, setPairId] = useState(PAIR_SETS[0]?.id ?? "");
+export function TeoriaPage({ deck }: { deck: Deck }) {
+  return (
+    <DeckContext.Provider value={deck}>
+      <TeoriaContent />
+    </DeckContext.Provider>
+  );
+}
 
-  const ids = useMemo(() => CARDS.map((c) => c.id), []);
+function TeoriaContent() {
+  const deck = useDeck();
+  const { cards, orders, pairSets } = deck;
+  const { getBoxes, getServerBoxes, saveBoxes, subscribeBoxes } =
+    getProgressStore(deck.storageKey);
+  const boxes = useSyncExternalStore(subscribeBoxes, getBoxes, getServerBoxes);
+  const [mode, setMode] = useState<Mode>("summary");
+  const modes = MODES.filter(
+    (m) =>
+      m.id === "summary" ||
+      m.id === "cards" ||
+      (m.id === "quiz" && deck.quiz.length > 0) ||
+      (m.id === "order" && orders.length > 0) ||
+      (m.id === "match" && pairSets.length > 0),
+  );
+  const [orderId, setOrderId] = useState(orders[0]?.id ?? "");
+  const [pairId, setPairId] = useState(pairSets[0]?.id ?? "");
+
+  const ids = useMemo(() => cards.map((c) => c.id), [cards]);
   const mastered = countMastered(ids, boxes);
-  const current = MODES.find((m) => m.id === mode);
-  const exercise =
-    ORDER_EXERCISES.find((e) => e.id === orderId) ?? ORDER_EXERCISES[0];
-  const pairSet = PAIR_SETS.find((p) => p.id === pairId) ?? PAIR_SETS[0];
+  const current = modes.find((m) => m.id === mode);
+  const exercise = orders.find((e) => e.id === orderId) ?? orders[0];
+  const pairSet = pairSets.find((p) => p.id === pairId) ?? pairSets[0];
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-3 p-4">
       <header className="flex flex-col gap-2">
         <div className="flex items-start justify-between gap-3">
           <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
-            Teoría — repaso para el parcial
+            {deck.title}
           </h1>
           <GitHubLink />
         </div>
         <p className={BODY}>
-          Estudio activo de los postulados, teoremas y deducciones de la cátedra
-          Teoría de los Campos (TdC 2P). Tu progreso se guarda en este
-          navegador.
+          {deck.intro} Tu progreso se guarda en este navegador.
         </p>
         <div className="flex items-center gap-3">
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
             <div
               className="h-full bg-green-500 transition-all"
-              style={{ width: `${(mastered / CARDS.length) * 100}%` }}
+              style={{ width: `${(mastered / cards.length) * 100}%` }}
             />
           </div>
           <span className="text-xs text-zinc-500 dark:text-zinc-400">
-            {mastered}/{CARDS.length} dominadas
+            {mastered}/{cards.length} dominadas
           </span>
           {Object.keys(boxes).length > 0 && (
             <button
@@ -695,24 +746,10 @@ export function TeoriaPage() {
             </button>
           )}
         </div>
-        <div className="flex gap-4">
-          <Link
-            href="/ejercicios"
-            className="text-xs text-blue-700 hover:underline dark:text-blue-400"
-          >
-            Ejercicios de parciales y guía →
-          </Link>
-          <Link
-            href="/"
-            className="text-xs text-blue-700 hover:underline dark:text-blue-400"
-          >
-            ← Volver al simulador
-          </Link>
-        </div>
       </header>
 
       <nav className="flex gap-1 border-b border-zinc-200 dark:border-zinc-700">
-        {MODES.map((m) => (
+        {modes.map((m) => (
           <button
             key={m.id}
             type="button"
@@ -729,26 +766,21 @@ export function TeoriaPage() {
       </nav>
       <p className={BODY}>{current?.help}</p>
 
+      {mode === "summary" && <Summary />}
       {mode === "cards" && <Flashcards boxes={boxes} />}
       {mode === "order" && exercise && (
         <>
-          <Picker
-            items={ORDER_EXERCISES}
-            value={exercise.id}
-            onChange={setOrderId}
-          />
+          <Picker items={orders} value={exercise.id} onChange={setOrderId} />
           <OrderGame key={exercise.id} exercise={exercise} />
         </>
       )}
       {mode === "quiz" && <Quiz boxes={boxes} />}
       {mode === "match" && pairSet && (
         <>
-          <Picker items={PAIR_SETS} value={pairSet.id} onChange={setPairId} />
+          <Picker items={pairSets} value={pairSet.id} onChange={setPairId} />
           <MatchGame key={pairSet.id} set={pairSet} />
         </>
       )}
-
-      <ProjectCredits />
     </main>
   );
 }

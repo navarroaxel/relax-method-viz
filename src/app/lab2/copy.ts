@@ -9,8 +9,6 @@ import type { Language } from "@/contexts/LanguageContext";
  * LanguageContext's global key table, which is for the simulator chrome.
  */
 export interface Lab2Copy {
-  backToSim: string;
-  backToLab1: string;
   title: string;
   subtitle: string;
   source: string;
@@ -169,8 +167,6 @@ export interface Lab2Copy {
 }
 
 const ES: Lab2Copy = {
-  backToSim: "← Volver al simulador de campo eléctrico",
-  backToLab1: "← Laboratorio 1 — Fuerzas entre corrientes y campos magnéticos",
   title: "Laboratorio 2 — Medición de la permeabilidad del vacío",
   subtitle:
     "Se mide la fuerza entre dos conductores rectos y paralelos recorridos por la misma corriente, y de ahí se despeja μ₀. Los datos son los del CASSY: tres curvas F(I) por escalones, un barrido continuo de ida y vuelta, y un registro de escalón a 1 ms.",
@@ -445,8 +441,6 @@ const ES: Lab2Copy = {
 };
 
 const EN: Lab2Copy = {
-  backToSim: "← Back to the electric field simulator",
-  backToLab1: "← Lab 1 — Forces between currents and magnetic fields",
   title: "Lab 2 — Measuring the permeability of free space",
   subtitle:
     "The force between two straight parallel conductors carrying the same current, turned into μ₀. The data is the CASSY record: three stepped F(I) runs, one continuous up-and-down sweep, and a 1 ms step capture.",

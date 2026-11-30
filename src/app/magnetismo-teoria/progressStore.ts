@@ -1,13 +1,15 @@
 import { MAX_BOX } from "@/lib/teoriaStudy";
 
-const KEY = "relax-viz:teoria-boxes";
-const EVENT = "relax-viz:teoria-change";
-
 export type Boxes = Record<string, number>;
 
+export interface ProgressStore {
+  getBoxes: () => Boxes;
+  getServerBoxes: () => Boxes;
+  subscribeBoxes: (cb: () => void) => () => void;
+  saveBoxes: (next: Boxes) => void;
+}
+
 const EMPTY: Boxes = {};
-let cachedRaw: string | null = null;
-let cached: Boxes = EMPTY;
 
 function parse(raw: string | null): Boxes {
   if (!raw) return EMPTY;
@@ -24,42 +26,58 @@ function parse(raw: string | null): Boxes {
   }
 }
 
-export function getBoxes(): Boxes {
-  let raw: string | null = null;
-  try {
-    raw = localStorage.getItem(KEY);
-  } catch {
-    return cached;
-  }
-  if (raw !== cachedRaw) {
-    cachedRaw = raw;
-    cached = parse(raw);
-  }
-  return cached;
-}
+/** Un store de progreso (cajas de Leitner) persistido en `localStorage[key]`. */
+export function createProgressStore(key: string, event: string): ProgressStore {
+  let cachedRaw: string | null = null;
+  let cached: Boxes = EMPTY;
 
-export function getServerBoxes(): Boxes {
-  return EMPTY;
-}
-
-export function subscribeBoxes(cb: () => void): () => void {
-  window.addEventListener(EVENT, cb);
-  window.addEventListener("storage", cb);
-  return () => {
-    window.removeEventListener(EVENT, cb);
-    window.removeEventListener("storage", cb);
+  return {
+    getBoxes() {
+      let raw: string | null = null;
+      try {
+        raw = localStorage.getItem(key);
+      } catch {
+        return cached;
+      }
+      if (raw !== cachedRaw) {
+        cachedRaw = raw;
+        cached = parse(raw);
+      }
+      return cached;
+    },
+    getServerBoxes() {
+      return EMPTY;
+    },
+    subscribeBoxes(cb) {
+      window.addEventListener(event, cb);
+      window.addEventListener("storage", cb);
+      return () => {
+        window.removeEventListener(event, cb);
+        window.removeEventListener("storage", cb);
+      };
+    },
+    saveBoxes(next) {
+      try {
+        const raw = JSON.stringify(next);
+        localStorage.setItem(key, raw);
+        cachedRaw = raw;
+        cached = next;
+      } catch {
+        // Sin almacenamiento: el progreso vive solo en esta sesión.
+        cached = next;
+      }
+      window.dispatchEvent(new Event(event));
+    },
   };
 }
 
-export function saveBoxes(next: Boxes): void {
-  try {
-    const raw = JSON.stringify(next);
-    localStorage.setItem(KEY, raw);
-    cachedRaw = raw;
-    cached = next;
-  } catch {
-    // Sin almacenamiento: el progreso vive solo en esta sesión.
-    cached = next;
+const stores = new Map<string, ProgressStore>();
+
+export function getProgressStore(key: string): ProgressStore {
+  let store = stores.get(key);
+  if (!store) {
+    store = createProgressStore(key, `${key}:change`);
+    stores.set(key, store);
   }
-  window.dispatchEvent(new Event(EVENT));
+  return store;
 }

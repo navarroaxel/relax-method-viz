@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { GitHubLink } from "@/components/GitHubLink";
@@ -338,20 +337,6 @@ export function Lab2Page() {
         </div>
         <p className={BODY}>{c.subtitle}</p>
         <p className="text-xs text-zinc-500 dark:text-zinc-400">{c.source}</p>
-        <div className="flex flex-col gap-1">
-          <Link
-            href="/lab1"
-            className="text-xs text-blue-700 hover:underline dark:text-blue-400"
-          >
-            {c.backToLab1}
-          </Link>
-          <Link
-            href="/"
-            className="text-xs text-blue-700 hover:underline dark:text-blue-400"
-          >
-            {c.backToSim}
-          </Link>
-        </div>
       </header>
 
       {/* 1 — goal and expressions */}

@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { GitHubLink } from "@/components/GitHubLink";
-import { ProjectCredits } from "@/components/ProjectCredits";
 import { checkAnswer, parseNumber } from "@/lib/teoriaExercises";
 import { shuffleSeeded } from "@/lib/teoriaStudy";
 
@@ -24,13 +22,17 @@ type Group = Exercise["group"];
 
 /** Los de la guía llevan su número: «#32 Autoinductancia…». */
 function chipLabel(e: Exercise): string {
-  const num = e.group !== "parciales" ? /^g(\d+)$/.exec(e.id)?.[1] : undefined;
+  const num =
+    e.group === "guia" || e.group === "guia1"
+      ? /^g(\d+)$/.exec(e.id)?.[1]
+      : undefined;
   return num ? `#${num} ${e.title}` : e.title;
 }
 
 const GROUPS: { id: Group; label: string }[] = [
   { id: "guia1", label: "Guía (1 al 24)" },
   { id: "guia", label: "Guía (25 en adelante)" },
+  { id: "parciales1", label: "Parciales 1P" },
   { id: "parciales", label: "Parciales 2P" },
 ];
 
@@ -295,20 +297,6 @@ export function EjerciciosPage() {
           resueltos). Cambiá los datos para no memorizar la cuenta: resolvelo,
           comprobá el resultado y mirá la resolución paso a paso.
         </p>
-        <div className="flex gap-4">
-          <Link
-            href="/magnetismo-teoria"
-            className="text-xs text-blue-700 hover:underline dark:text-blue-400"
-          >
-            ← Teoría: tarjetas y quiz
-          </Link>
-          <Link
-            href="/"
-            className="text-xs text-blue-700 hover:underline dark:text-blue-400"
-          >
-            Volver al simulador
-          </Link>
-        </div>
       </header>
 
       <nav className="flex gap-1 border-b border-zinc-200 dark:border-zinc-700">
@@ -349,8 +337,6 @@ export function EjerciciosPage() {
       </div>
 
       {exercise && <ExerciseView key={exercise.id} exercise={exercise} />}
-
-      <ProjectCredits />
     </main>
   );
 }

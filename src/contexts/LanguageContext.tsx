@@ -17,9 +17,6 @@ const ES = {
   "language.switch_aria": "Cambiar a inglés",
 
   "page.title": "Campo Eléctrico — Método de Relax",
-  "page.lab1_link":
-    "Laboratorio 1 — Fuerzas entre corrientes y campos magnéticos →",
-  "page.lab2_link": "Laboratorio 2 — Medición de la permeabilidad del vacío →",
   "page.description":
     "Dibujá conductores en el lienzo, asignales un potencial, y mirá cómo se forma el campo electrostático mientras el solver SOR converge.",
 
@@ -111,7 +108,6 @@ const ES = {
   "credits.teachers": "Docentes",
   "credits.full_professor": "Profesor Titular",
   "credits.lab_head": "Jefe de Trabajos Prácticos",
-  "credits.members": "Integrantes del grupo",
 
   "dialog.title": "Guardar / Cargar geometría",
   "dialog.name_placeholder": "Nombre",
@@ -174,8 +170,6 @@ const EN: Record<TranslationKey, string> = {
   "language.switch_aria": "Switch to Spanish",
 
   "page.title": "Electric Field — Relaxation Method",
-  "page.lab1_link": "Lab 1 — Forces between currents and magnetic fields →",
-  "page.lab2_link": "Lab 2 — Measuring the permeability of free space →",
   "page.description":
     "Draw conductors on the canvas, assign them a potential, and watch the electrostatic field form as the SOR solver converges.",
 
@@ -266,7 +260,6 @@ const EN: Record<TranslationKey, string> = {
   "credits.teachers": "Teachers",
   "credits.full_professor": "Full Professor",
   "credits.lab_head": "Lab Instructor",
-  "credits.members": "Group members",
 
   "dialog.title": "Save / Load geometry",
   "dialog.name_placeholder": "Name",

@@ -381,6 +381,66 @@ export function stormLine(hM: number, mM: number, aM: number, e0: number) {
 export const groundVoltage = (iA: number, sigma: number, dM: number) =>
   iA / (2 * Math.PI * sigma * dM);
 
+/** Campo en la mediatriz de una recta cargada de longitud 2L (ρ_L uniforme) a distancia r, y su límite de Gauss (recta infinita). */
+export function finiteLineChargeField(
+  rhoL: number,
+  halfLenM: number,
+  rM: number,
+) {
+  const eInf = rhoL / (2 * Math.PI * EPS0 * rM);
+  const e = eInf * (halfLenM / Math.sqrt(rM * rM + halfLenM * halfLenM));
+  return { e, eInf, errPct: ((eInf - e) / e) * 100 };
+}
+
+/** Campo en la superficie de una línea de radio a a altura h sobre tierra (imagen) con tensión V. */
+export const lineSurfaceField = (v: number, aM: number, hM: number) =>
+  v / (aM * Math.log((2 * hM) / aM));
+
+/**
+ * Radio mínimo a para que E en la superficie no supere eMax: resuelve a·ln(2h/a) = V/eMax
+ * (raíz chica; a·ln(2h/a) crece hasta a = 2h/e). null si ninguna a alcanza.
+ */
+export function minLineRadius(
+  v: number,
+  hM: number,
+  eMax: number,
+): number | null {
+  const target = v / eMax;
+  let hi = (2 * hM) / Math.E;
+  if (hi * Math.log((2 * hM) / hi) < target) return null;
+  let lo = 0;
+  for (let i = 0; i < 200; i++) {
+    const mid = (lo + hi) / 2;
+    if (mid * Math.log((2 * hM) / mid) < target) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+/** Carga por metro de una línea de radio a a altura h sobre tierra con tensión V. */
+export const lineChargePerM = (v: number, aM: number, hM: number) =>
+  (2 * Math.PI * EPS0 * v) / Math.log((2 * hM) / aM);
+
+/** Capacidad por metro entre los dos conductores de una línea bifilar (radio a, ejes separados d). */
+export const bifilarCapacitance = (aM: number, dM: number, epsR = 1) =>
+  twoWireLeak(aM, dM, 1, epsR).cPerM;
+
+/** Radio exterior mínimo de la aislación de un coaxial para que E(a) = V/(a·ln(b/a)) no pase de eMax. */
+export const minInsulationOuterRadius = (v: number, aM: number, eMax: number) =>
+  aM * Math.exp(v / (aM * eMax));
+
+/** Corriente de fuga y potencia disipada en el dieléctrico de un coaxial: P = ΔV²/R_f. */
+export function coaxDielectricLoss(
+  dV: number,
+  aM: number,
+  bM: number,
+  lM: number,
+  rho: number,
+) {
+  const rf = (rho * Math.log(bM / aM)) / (2 * Math.PI * lM);
+  return { rf, iLeak: dV / rf, power: (dV * dV) / rf };
+}
+
 /** Número con 3 cifras significativas, listo para TeX. */
 export function texNum(x: number, sig = 3): string {
   if (x === 0) return "0";

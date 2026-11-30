@@ -2,6 +2,13 @@ import { describe, expect, it } from "vitest";
 
 import {
   alphaExact,
+  bifilarCapacitance,
+  coaxDielectricLoss,
+  finiteLineChargeField,
+  lineChargePerM,
+  lineSurfaceField,
+  minInsulationOuterRadius,
+  minLineRadius,
   connectedSpheres,
   coaxLeakResistance,
   coaxPotential,
@@ -393,5 +400,50 @@ describe("guía 1 al 24 (electrostática y circuitos)", () => {
       groundVoltage(200, 1e-2, d1) - groundVoltage(200, 1e-2, d2);
     expect(dv(2.2, 3)).toBeCloseTo(385, -1);
     expect(dv(9.2, 10)).toBeCloseTo(28, 0);
+  });
+});
+
+describe("ejercicios de los parciales 1P", () => {
+  it("conductor finito: tiende a Gauss cuando r ≪ L y es menor que él", () => {
+    const f = finiteLineChargeField(10e-9, 2, 0.1);
+    expect(f.e).toBeLessThan(f.eInf);
+    expect(f.errPct).toBeCloseTo(0.125, 2);
+    const far = finiteLineChargeField(10e-9, 100, 0.01);
+    expect(far.e / far.eInf).toBeCloseTo(1, 6);
+  });
+  it("conductor finito: con r ≫ L equivale a una carga puntual 2L·ρ_L", () => {
+    const rho = 5e-9;
+    const f = finiteLineChargeField(rho, 0.01, 10);
+    const point = (2 * 0.01 * rho) / (4 * Math.PI * EPS0 * 10 * 10);
+    expect(f.e / point).toBeCloseTo(1, 3);
+  });
+  it("HVDC (parcial 2018): a_min ≈ 17,95 mm y E(a_min) = E_max", () => {
+    const a = minLineRadius(400e3, 15, 3e6);
+    expect(a).not.toBeNull();
+    expect((a ?? 0) * 1e3).toBeCloseTo(17.95, 1);
+    expect(lineSurfaceField(400e3, a ?? 1, 15)).toBeCloseTo(3e6, -2);
+  });
+  it("HVDC (parcial 2023): ρ_L ≈ 3,04 µC/m con a = 20 mm", () => {
+    expect(lineChargePerM(400e3, 0.02, 15) * 1e6).toBeCloseTo(3.04, 1);
+  });
+  it("radio mínimo: null si ninguna a alcanza E_max", () => {
+    // máx. de a·ln(2h/a) = 2h/e ≈ 11,04 m para h = 15; V/E_max = 100 m.
+    expect(minLineRadius(300e6, 15, 3e6)).toBeNull();
+  });
+  it("bifilar: C' = πε₀/ln((d−a)/a), y crece al acercar los conductores", () => {
+    expect(bifilarCapacitance(0.01, 1) * 1e12).toBeCloseTo(6.05, 1);
+    expect(bifilarCapacitance(0.01, 0.5)).toBeGreaterThan(
+      bifilarCapacitance(0.01, 1),
+    );
+  });
+  it("aislación (parcial 2018): b = a·e y espesor 17,18 mm", () => {
+    const b = minInsulationOuterRadius(400e3, 0.01, 40e6);
+    expect(b).toBeCloseTo(0.01 * Math.E, 9);
+    expect((b - 0.01) * 1e3).toBeCloseTo(17.18, 2);
+  });
+  it("pérdidas en el dieléctrico (parcial 2024): 13,84 mW", () => {
+    const l = coaxDielectricLoss(15e3, 0.009, 0.025, 10e3, 1e15);
+    expect(l.power * 1e3).toBeCloseTo(13.84, 2);
+    expect(l.iLeak * l.rf).toBeCloseTo(15e3, 6);
   });
 });

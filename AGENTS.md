@@ -106,6 +106,14 @@ npx tsc --noEmit
 | `faraday`       | Jaula de Faraday (3D)        | Driven plate + grounded plate + grounded closed box               |
 | `subconductors` | Línea 4 subconductores (3D)  | Ground plane + 2×2 cylinder bundle at √(2/3)×500 kV               |
 
+## Study pages (`/electrostatica-teoria`, `/magnetismo-teoria`, `/ejercicios`)
+
+Spanish-only exam-study pages, independent of the simulator.
+
+- **Site nav**: `src/components/SiteNav.tsx` is a sticky bar rendered once from `Providers.tsx`, so every route gets it (Simulator, Theory, Exercises, Labs; current page highlighted via `usePathname`). Pages must not add their own back/cross links.
+- **Theory pages** share one UI, `src/app/magnetismo-teoria/TeoriaPage.tsx`, driven by a `Deck` (`content.ts`): `cards`, `quiz`, `orders`, `pairSets`, `title`/`intro` and a `storageKey`. Tabs with no content are hidden (cards and the read-only _Resumen_ tab always show; _Resumen_ is the default). Leitner-box progress lives in `localStorage[storageKey]` via `progressStore.ts:getProgressStore`. A `Deck` must stay serializable (no functions) because `page.tsx` is a server component. `/magnetismo-teoria` is the electromagnetism (TdC 2P) deck; `/electrostatica-teoria` (`src/app/electrostatica-teoria/content.ts`, TdC 1P) reuses the same types and has no quiz. Text uses `$...$` for inline KaTeX; `content.test.ts` files check ids, balanced `$` and that all TeX compiles.
+- **Exercises** (`src/app/ejercicios/`): each `Exercise` has `original` params, a `vary` generator, a strategy question, numeric `fields` (checked with a 3 % tolerance) and step-by-step `steps`; the math lives in `src/lib/teoriaExercises.ts`. Groups: `guia1` (guide 1–24, `exercisesGuia1.ts`), `guia` (25+, in `exercises.ts`), `parciales` (2P) and `parciales1` (1P exercises not in the guide, `exercisesParciales1.ts`). `exercises.test.ts` runs every exercise over 100 random variants and pins the original results to the exam PDFs.
+
 ## Lab pages (`/lab1`, `/lab2`)
 
 Two standalone routes — `src/app/lab1/` and `src/app/lab2/` — are static write-ups of two real bench experiments (Cátedra Teoría de los Campos, UTN.BA), independent of the relaxation-method simulator. Each is a single client page (`Lab1Page.tsx` / `Lab2Page.tsx`) built from real CASSY-logged datasets baked in as `Float64Array`s, not simulated. `page.tsx` in each route only sets `metadata` and renders the page component.
