@@ -11,7 +11,6 @@ import {
 } from "react";
 
 import { GitHubLink } from "@/components/GitHubLink";
-import { ProjectCredits } from "@/components/ProjectCredits";
 import {
   countMastered,
   type Grade,
@@ -787,8 +786,6 @@ function TeoriaContent() {
           <MatchGame key={pairSet.id} set={pairSet} />
         </>
       )}
-
-      <ProjectCredits />
     </main>
   );
 }

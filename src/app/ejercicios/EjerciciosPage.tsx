@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 
 import { GitHubLink } from "@/components/GitHubLink";
-import { ProjectCredits } from "@/components/ProjectCredits";
 import { checkAnswer, parseNumber } from "@/lib/teoriaExercises";
 import { shuffleSeeded } from "@/lib/teoriaStudy";
 
@@ -338,8 +337,6 @@ export function EjerciciosPage() {
       </div>
 
       {exercise && <ExerciseView key={exercise.id} exercise={exercise} />}
-
-      <ProjectCredits />
     </main>
   );
 }
