@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -135,3 +135,11 @@ Two standalone routes — `src/app/lab1/` and `src/app/lab2/` — are static wri
 - **Shared chart components** (`src/components/LabTimeChart.tsx`, `LabXYChart.tsx`) are generic Canvas2D time-series / XY plotters used by both labs' step/ramp/curve charts — analogous to `TraceChart`/`StripChart` in the simulator but lab-specific and dependency-free of the grid/worker machinery.
 - Every `lib/lab{1,2}*.ts` module has a matching `*.test.ts` — these are the bulk of the Vitest suite alongside the simulator's own `src/lib/*.test.ts`.
 - `SimulatorRoot.tsx`'s header links out to both `/lab1` and `/lab2` (`page.lab1_link` / `page.lab2_link` keys in `LanguageContext`); each lab page links back to the simulator and to the other lab via its own `backToSim` / `backToLab1` / `toLab2` copy strings.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
