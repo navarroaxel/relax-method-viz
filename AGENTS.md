@@ -28,7 +28,9 @@ npx tsc --noEmit
 
 **Stack**: Next.js 16 (App Router, static export), React 19, TypeScript strict + `noUncheckedIndexedAccess`, Tailwind CSS v4, Vitest for unit tests. The entire build output is a static `out/` directory — no server runtime.
 
-**App shell**: `SimulatorRoot.tsx` owns the page chrome — the `<main>` wrapper, the header (title, description, GitHub link + `SettingsPanel` popover that holds the 2D/3D mode, language, and theme controls), and the footer (`MethodExplanation`, `ProjectCredits`). It reads `relax-viz:mode` (`"2d" | "3d"`) from `localStorage` via `useSyncExternalStore` (SSR defaults to `"2d"` to match the static export) and renders either `<Simulator />` or `<Simulator3D />` between the header and footer — both are fragments, so their children become siblings of the shared chrome.
+**Home** (`/`, `src/components/home/HomeView.tsx`): landing page with the project presentation, CTAs and cards linking to every section (simulator, theory, exercises, labs). Copy lives in `LanguageContext` under `home.*`. Legacy shared simulator links (`/?mode=…`) are forwarded to `/simulator` client-side.
+
+**App shell** (simulator, route `/simulator`): `SimulatorRoot.tsx` owns the page chrome — the `<main>` wrapper, the header (title, description, GitHub link + `SettingsPanel` popover that holds the 2D/3D mode, language, and theme controls), and the footer (`MethodExplanation`, `ProjectCredits`). It reads `relax-viz:mode` (`"2d" | "3d"`) from `localStorage` via `useSyncExternalStore` (SSR defaults to `"2d"` to match the static export) and renders either `<Simulator />` or `<Simulator3D />` between the header and footer — both are fragments, so their children become siblings of the shared chrome.
 
 **Grid indexing**:
 
@@ -110,9 +112,18 @@ npx tsc --noEmit
 
 Spanish-only exam-study pages, independent of the simulator.
 
-- **Site nav**: `src/components/SiteNav.tsx` is a sticky bar rendered once from `Providers.tsx`, so every route gets it (Simulator, Theory, Exercises, Labs; current page highlighted via `usePathname`). Pages must not add their own back/cross links.
+- **Site nav**: `src/components/SiteNav.tsx` is a sticky bar rendered once from `Providers.tsx`, so every route gets it (Home, Simulator, Theory, Exercises, Labs; current page highlighted via `usePathname`). Pages must not add their own back/cross links.
 - **Theory pages** share one UI, `src/app/magnetismo-teoria/TeoriaPage.tsx`, driven by a `Deck` (`content.ts`): `cards`, `quiz`, `orders`, `pairSets`, `title`/`intro` and a `storageKey`. Tabs with no content are hidden (cards and the read-only _Resumen_ tab always show; _Resumen_ is the default). Leitner-box progress lives in `localStorage[storageKey]` via `progressStore.ts:getProgressStore`. A `Deck` must stay serializable (no functions) because `page.tsx` is a server component. `/magnetismo-teoria` is the electromagnetism (TdC 2P) deck; `/electrostatica-teoria` (`src/app/electrostatica-teoria/content.ts`, TdC 1P) reuses the same types (including the quiz). Text uses `$...$` for inline KaTeX; `content.test.ts` files check ids, balanced `$` and that all TeX compiles.
 - **Exercises** (`src/app/ejercicios/`): each `Exercise` has `original` params, a `vary` generator, a strategy question, numeric `fields` (checked with a 3 % tolerance) and step-by-step `steps`; the math lives in `src/lib/teoriaExercises.ts`. Groups: `guia1` (guide 1–24, `exercisesGuia1.ts`), `guia` (25+, in `exercises.ts`), `parciales` (2P) and `parciales1` (1P exercises not in the guide, `exercisesParciales1.ts`). `exercises.test.ts` runs every exercise over 100 random variants and pins the original results to the exam PDFs.
+
+## Class notes (`/notes`)
+
+Spanish-only transcription of the cátedra's "Electromagnetismo Clásico — Notas de Clase" (Recchini · Muiño, 2023) from `notas.pdf` (not served; untracked). Server components, static export.
+
+- **Content** (`src/app/notes/content/part1..6.ts`, typed by `types.ts`): `Section[]` of `Block`s — `p` / `eq` (display KaTeX, optional printed number) / `h` (subsection) / `list` / `fig` / `table` / `box` (def, theorem, example, note) / `fn` (footnote). Text uses `$...$` inline KaTeX. `content/index.ts` holds `CHAPTERS` (ids `1`..`7`, `a`) and concatenates the parts in reading order. The preface is intentionally not included.
+- **Rendering**: `Blocks.tsx` renders with `katex.renderToString` on the server; `page.tsx` is the chapter index and `[chapter]/page.tsx` (`generateStaticParams`, `dynamicParams = false`) one page per chapter with a section TOC.
+- **Figures**: 51 vector SVGs cropped from the PDF figures (via `pdftocairo -svg`, viewBox fitted to the drawing, numbers rounded) in `public/notes/fig/`, named `<chapter>-<nn>.svg` (e.g. `2-05.svg`, `a-01.svg`); the caption is text in the `fig` block. Sized at 3 CSS px per PDF point. `4-10` and `2-22` are the exceptions: the PDF embeds them as bitmaps, so they were redrawn by hand as vector SVG with real `<text>` labels.
+- **Fidelity**: transcribed as printed, including the book's typos (e.g. `q_2 = z` in A.2.2–A.2.4). `content.test.ts` checks balanced `$`, that all TeX compiles, unique ids and that every figure file exists.
 
 ## Lab pages (`/lab1`, `/lab2`)
 

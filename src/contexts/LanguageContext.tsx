@@ -20,6 +20,50 @@ const ES = {
   "page.description":
     "Dibujá conductores en el lienzo, asignales un potencial, y mirá cómo se forma el campo electrostático mientras el solver SOR converge.",
 
+  "home.eyebrow": "Teoría de los Campos · UTN · FRBA",
+  "home.title": "Simuladores interactivos y material para exámenes",
+  "home.intro":
+    "Un simulador interactivo del campo electrostático por el método de relajación (SOR), junto con material de estudio para los parciales de Teoría de los Campos: resúmenes, parciales resueltos, ejercicios con variantes y los informes de dos laboratorios reales.",
+  "home.cta_sim": "Abrir el simulador",
+  "home.cta_study": "Guía de ejercicios resueltos",
+  "home.stat_theory": "teóricos resueltos",
+  "home.stat_exercises": "ejercicios resueltos",
+  "home.stat_labs": "laboratorios",
+  "home.sim.heading": "Simulador",
+  "home.sim.desc":
+    "Dibujá conductores, asignales un potencial y mirá cómo converge el campo en 2D o en un cubo 3D. Equipotenciales, líneas de campo, sondas y ondas AC.",
+  "home.sim.link": "Simulador de campo",
+  "home.theory.heading": "Teoría",
+  "home.theory.desc":
+    "Resumen, tarjetas con repaso espaciado, cuestionarios y ejercicios de ordenar y relacionar para cada parcial.",
+  "home.theory.es": "Electrostática",
+  "home.theory.es_desc":
+    "Primer parcial: campo y potencial, conductores, dieléctricos.",
+  "home.theory.em": "Electromagnetismo",
+  "home.theory.em_desc": "Segundo parcial: magnetostática, inducción, ondas.",
+  "home.notes.heading": "Notas de clase",
+  "home.notes.desc": "Apunte completo y navegable.",
+  "home.notes.link": "Electromagnetismo clásico",
+  "home.notes.link_desc":
+    "Definiciones, campo eléctrico y magnético, Maxwell, relatividad y análisis vectorial.",
+  "home.ex.heading": "Ejercicios",
+  "home.ex.desc":
+    "Problemas de la guía y de parciales anteriores, con pasos de resolución y verificación numérica.",
+  "home.ex.p1": "Ejercicios 1P",
+  "home.ex.p1_desc":
+    "Electrostática: campo, potencial y conductores, con datos que cambian.",
+  "home.ex.p2": "Ejercicios 2P",
+  "home.ex.p2_desc":
+    "Electromagnetismo: magnetostática e inducción, con datos que cambian.",
+  "home.labs.heading": "Laboratorios",
+  "home.labs.desc":
+    "Informes de dos experiencias de banco con datos reales registrados con CASSY.",
+  "home.labs.lab1": "Lab 1 · Campo de un solenoide",
+  "home.labs.lab1_desc": "Fuerza sobre una espira y medición indirecta de B.",
+  "home.labs.lab2": "Lab 2 · Permeabilidad del vacío",
+  "home.labs.lab2_desc": "Fuerza entre conductores paralelos y cálculo de μ₀.",
+  "home.open": "Abrir",
+
   "toolbar.tool": "Herramienta:",
   "toolbar.potential": "Potencial:",
   "toolbar.brush": "Pincel:",
@@ -164,7 +208,7 @@ const ES = {
   "share.hint_custom": "Elegí un preset para compartir",
 } as const;
 
-type TranslationKey = keyof typeof ES;
+export type TranslationKey = keyof typeof ES;
 
 const EN: Record<TranslationKey, string> = {
   "language.switch_aria": "Switch to Spanish",
@@ -172,6 +216,51 @@ const EN: Record<TranslationKey, string> = {
   "page.title": "Electric Field — Relaxation Method",
   "page.description":
     "Draw conductors on the canvas, assign them a potential, and watch the electrostatic field form as the SOR solver converges.",
+
+  "home.eyebrow": "Field Theory · UTN · FRBA",
+  "home.title": "Interactive simulators and exam material",
+  "home.intro":
+    "An interactive electrostatic field simulator based on the relaxation method (SOR), plus study material for the Field Theory exams: summaries, solved exams, exercises with random variants and write-ups of two real lab experiments.",
+  "home.cta_sim": "Open the simulator",
+  "home.cta_study": "Solved exercises guide",
+  "home.stat_theory": "solved theory questions",
+  "home.stat_exercises": "solved exercises",
+  "home.stat_labs": "labs",
+  "home.sim.heading": "Simulator",
+  "home.sim.desc":
+    "Draw conductors, assign them a potential and watch the field converge in 2D or in a 3D cube. Equipotentials, field lines, probes and AC waves.",
+  "home.sim.link": "Field simulator",
+  "home.theory.heading": "Theory",
+  "home.theory.desc":
+    "Summary, spaced-repetition flashcards, quizzes and ordering/matching exercises for each exam.",
+  "home.theory.es": "Electrostatics",
+  "home.theory.es_desc":
+    "First exam: field and potential, conductors, dielectrics.",
+  "home.theory.em": "Electromagnetism",
+  "home.theory.em_desc": "Second exam: magnetostatics, induction, waves.",
+  "home.notes.heading": "Class notes",
+  "home.notes.desc":
+    "The course textbook, complete and browsable: definitions, electric and magnetic fields, Maxwell, relativity and vector analysis.",
+  "home.notes.link": "Classical electromagnetism",
+  "home.notes.link_desc":
+    "Class notes by Jorge Recchini and Federico Muiño, with figures and formulas.",
+  "home.ex.heading": "Exercises",
+  "home.ex.desc":
+    "Problems from the guide and past exams, with step-by-step solutions and numeric checking.",
+  "home.ex.p1": "1P exercises",
+  "home.ex.p1_desc":
+    "Electrostatics: field, potential and conductors, with changing data.",
+  "home.ex.p2": "2P exercises",
+  "home.ex.p2_desc":
+    "Electromagnetism: magnetostatics and induction, with changing data.",
+  "home.labs.heading": "Labs",
+  "home.labs.desc":
+    "Write-ups of two bench experiments with real data logged with CASSY.",
+  "home.labs.lab1": "Lab 1 · Solenoid field",
+  "home.labs.lab1_desc": "Force on a loop and indirect measurement of B.",
+  "home.labs.lab2": "Lab 2 · Permeability of free space",
+  "home.labs.lab2_desc": "Force between parallel conductors and computing μ₀.",
+  "home.open": "Open",
 
   "toolbar.tool": "Tool:",
   "toolbar.potential": "Potential:",

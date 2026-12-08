@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { GitHubLink } from "@/components/GitHubLink";
 import { checkAnswer, parseNumber } from "@/lib/teoriaExercises";
@@ -282,6 +282,19 @@ export function EjerciciosPage() {
   const list = EXERCISES.filter((e) => e.group === group);
   const [id, setId] = useState(list[0]?.id ?? "");
   const exercise = list.find((e) => e.id === id) ?? list[0];
+
+  // Deep links from the home: /ejercicios#parciales1 or #parciales.
+  useEffect(() => {
+    const fromHash = () => {
+      const g = GROUPS.find((x) => x.id === window.location.hash.slice(1));
+      if (!g) return;
+      setGroup(g.id);
+      setId(EXERCISES.find((e) => e.group === g.id)?.id ?? "");
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, []);
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-3 p-4">

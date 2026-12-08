@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="905" height="602" viewBox="154.50 296.25 301.69 200.81">
+<defs>
+<g>
+<g id="glyph-0-0">
+<path d="M 0.25 -9.86 C 1.27 -9.83 1.55 -9.58 1.58 -8.8 L 1.58 -1.45 C 1.55 -0.66 1.33 -0.47 0.25 -0.38 L 0.25 0 L 9.11 0 L 9.72 -3.16 L 9.3 -3.16 C 8.83 -2.14 8.52 -1.72 7.97 -1.27 C 7.28 -0.72 6.45 -0.47 5.3 -0.47 C 4.3 -0.47 4.03 -0.67 4.03 -1.31 L 4.03 -4.98 C 5.69 -4.98 6.31 -4.39 6.48 -2.64 L 6.88 -2.64 L 6.88 -7.77 L 6.48 -7.77 C 6.27 -6.03 5.67 -5.48 4.03 -5.5 L 4.03 -9.02 C 4.03 -9.59 4.23 -9.73 5.02 -9.73 C 7.48 -9.73 8.23 -9.22 8.61 -7.2 L 8.98 -7.2 L 8.98 -10.25 L 0.25 -10.25 Z M 0.25 -9.86 "/>
+</g>
+<g id="glyph-0-1">
+<path d="M 0.25 0 L 5.31 0 L 5.31 -0.38 C 4.12 -0.52 4 -0.66 3.97 -1.77 L 3.97 -4.59 C 6.02 -4.61 6.53 -4.67 7.2 -4.92 C 8.42 -5.39 9.09 -6.31 9.09 -7.48 C 9.09 -9.25 7.66 -10.25 5.12 -10.25 L 0.25 -10.25 L 0.25 -9.86 C 1.27 -9.8 1.48 -9.56 1.52 -8.47 L 1.52 -1.77 C 1.5 -0.83 1.28 -0.5 0.61 -0.44 C 0.56 -0.44 0.41 -0.41 0.25 -0.38 Z M 3.97 -9.19 C 3.97 -9.53 4.23 -9.72 4.73 -9.72 C 5.98 -9.72 6.48 -9.05 6.48 -7.41 C 6.48 -6.45 6.31 -5.88 5.91 -5.53 C 5.55 -5.23 5.05 -5.12 3.97 -5.12 Z M 3.97 -9.19 "/>
+</g>
+<g id="glyph-0-2">
+<path d="M 0.22 0 L 5 0 C 8.28 0 10.45 -2.09 10.45 -5.23 C 10.45 -8.34 8.34 -10.25 4.83 -10.25 L 0.22 -10.25 L 0.22 -9.86 C 1.17 -9.8 1.45 -9.56 1.47 -8.84 L 1.47 -1.38 C 1.47 -0.72 1.06 -0.38 0.22 -0.38 Z M 3.92 -9.2 C 3.92 -9.55 4.23 -9.73 4.81 -9.73 C 5.91 -9.73 6.67 -9.23 7.2 -8.19 C 7.61 -7.39 7.83 -6.3 7.83 -5 C 7.83 -3.58 7.52 -2.27 7.03 -1.58 C 6.52 -0.88 5.8 -0.53 4.8 -0.53 C 4.12 -0.53 3.92 -0.73 3.92 -1.41 Z M 3.92 -9.2 "/>
+</g>
+<g id="glyph-1-0">
+</g>
+<g id="glyph-2-0">
+<path d="M 2.61 -3.67 C 2.22 -3.77 1.9 -3.95 1.64 -4.22 C 1.39 -4.49 1.27 -4.78 1.27 -5.09 C 1.27 -5.59 1.5 -6.01 1.97 -6.34 C 2.44 -6.68 3.09 -6.84 3.92 -6.84 C 4.68 -6.84 5.26 -6.71 5.66 -6.44 C 6.05 -6.16 6.25 -5.86 6.25 -5.53 C 6.25 -5.34 6.18 -5.17 6.05 -5.02 C 5.91 -4.86 5.73 -4.78 5.52 -4.78 C 5.09 -4.78 4.86 -5.02 4.83 -5.52 C 4.79 -6.13 4.54 -6.44 4.09 -6.44 C 3.69 -6.44 3.36 -6.22 3.12 -5.8 C 2.88 -5.37 2.77 -4.96 2.77 -4.58 C 2.77 -4.36 2.84 -4.17 2.98 -4.02 C 3.14 -3.86 3.33 -3.78 3.56 -3.78 C 3.66 -3.78 3.84 -3.82 4.12 -3.91 C 4.27 -3.94 4.38 -3.95 4.45 -3.95 C 4.67 -3.95 4.78 -3.86 4.78 -3.67 C 4.78 -3.47 4.67 -3.38 4.45 -3.38 C 4.41 -3.38 4.35 -3.38 4.28 -3.39 C 4.05 -3.43 3.88 -3.45 3.78 -3.45 C 3.24 -3.45 2.8 -3.23 2.48 -2.78 C 2.16 -2.34 2 -1.82 2 -1.2 C 2 -0.54 2.28 -0.2 2.84 -0.2 C 3.12 -0.2 3.33 -0.27 3.47 -0.39 C 3.61 -0.52 3.72 -0.74 3.8 -1.03 C 3.97 -1.75 4.3 -2.11 4.78 -2.11 C 4.98 -2.11 5.14 -2.04 5.28 -1.91 C 5.43 -1.78 5.5 -1.61 5.5 -1.39 C 5.5 -0.97 5.24 -0.6 4.72 -0.28 C 4.2 0.04 3.52 0.2 2.67 0.2 C 1.83 0.2 1.19 0.04 0.77 -0.3 C 0.34 -0.64 0.12 -1.06 0.12 -1.56 C 0.12 -2.72 0.95 -3.42 2.61 -3.67 Z M 2.61 -3.67 "/>
+</g>
+<g id="glyph-2-1">
+<path d="M 0.75 3.23 L -1.19 3.23 C -0.88 2.58 -0.53 1.63 -0.16 0.39 L 0.73 -2.66 C 1.07 -3.77 1.38 -4.6 1.67 -5.16 C 1.97 -5.71 2.35 -6.12 2.81 -6.41 C 3.27 -6.7 3.8 -6.84 4.42 -6.84 C 5.34 -6.84 6.02 -6.61 6.48 -6.16 C 6.95 -5.7 7.19 -5.11 7.19 -4.41 C 7.19 -3.31 6.8 -2.27 6.05 -1.28 C 5.3 -0.29 4.32 0.2 3.12 0.2 C 2.6 0.2 2.18 0.09 1.86 -0.14 L 1.48 1.14 C 1.25 1.94 1.01 2.64 0.75 3.23 Z M 2.03 -0.7 C 2.27 -0.45 2.55 -0.33 2.86 -0.33 C 3.25 -0.33 3.61 -0.5 3.94 -0.86 C 4.27 -1.21 4.59 -1.88 4.91 -2.86 C 5.22 -3.85 5.38 -4.64 5.38 -5.23 C 5.38 -5.57 5.29 -5.85 5.12 -6.08 C 4.97 -6.3 4.74 -6.42 4.45 -6.42 C 4.17 -6.42 3.94 -6.3 3.77 -6.05 C 3.59 -5.8 3.35 -5.17 3.06 -4.17 Z M 2.03 -0.7 "/>
+</g>
+<g id="glyph-3-0">
+<path d="M 0.27 -4.11 C 0.72 -4.08 0.81 -4.05 0.81 -3.84 C 0.81 -3.59 0.5 -2.41 -0.22 0 L 1.02 0 L 1.48 -1.47 C 1.66 -2.03 1.72 -2.2 1.89 -2.56 C 2.19 -3.17 2.55 -3.64 2.72 -3.64 C 2.77 -3.64 2.83 -3.59 2.89 -3.5 C 3.03 -3.33 3.17 -3.25 3.33 -3.25 C 3.67 -3.25 3.92 -3.56 3.92 -3.98 C 3.92 -4.39 3.7 -4.66 3.34 -4.66 C 2.83 -4.66 2.42 -4.16 1.62 -2.55 L 2.28 -4.66 C 1.66 -4.5 1.53 -4.48 0.27 -4.38 Z M 0.27 -4.11 "/>
+</g>
+<g id="glyph-3-1">
+<path d="M 0.16 -4.11 C 0.47 -4.11 0.56 -4.08 0.64 -3.94 C 0.8 -3.62 0.91 -2.73 0.91 -1.66 C 0.91 -1.61 0.91 -1.44 0.89 -1.23 L 0.86 0.12 L 1.12 0.12 C 2.41 -1.09 2.88 -1.62 3.42 -2.44 C 3.83 -3.02 4.05 -3.56 4.05 -3.98 C 4.05 -4.33 3.75 -4.66 3.42 -4.66 C 3.12 -4.66 2.86 -4.39 2.86 -4.08 C 2.86 -3.91 2.92 -3.77 3.11 -3.56 C 3.25 -3.39 3.31 -3.3 3.31 -3.19 C 3.31 -2.83 3.03 -2.42 2.03 -1.3 C 2 -3.27 1.94 -3.84 1.72 -4.66 C 1.22 -4.53 0.98 -4.5 0.16 -4.38 Z M 0.16 -4.11 "/>
+</g>
+<g id="glyph-3-2">
+<path d="M 0.23 -4.11 C 0.69 -4.08 0.78 -4.05 0.78 -3.84 C 0.78 -3.77 0.7 -3.39 0.55 -2.86 L -0.45 1.05 C -0.64 1.72 -0.72 1.8 -1.2 1.8 L -1.2 2.06 L 1.3 2.06 L 1.3 1.8 C 0.8 1.78 0.64 1.72 0.64 1.47 C 0.64 1.34 0.72 1.02 0.91 0.33 C 0.98 0.08 0.98 0.06 1.02 -0.09 C 1.38 0.09 1.48 0.12 1.7 0.12 C 3.08 0.12 4.5 -1.69 4.5 -3.44 C 4.5 -4.19 4.08 -4.66 3.41 -4.66 C 2.83 -4.66 2.39 -4.33 1.8 -3.5 L 2.17 -4.66 C 1.16 -4.5 0.75 -4.44 0.23 -4.38 Z M 2.84 -3.94 C 3.11 -3.92 3.25 -3.7 3.23 -3.36 C 3.19 -2.72 2.88 -1.7 2.52 -1.05 C 2.2 -0.5 1.88 -0.22 1.53 -0.22 C 1.31 -0.22 1.14 -0.39 1.14 -0.58 C 1.14 -0.75 1.22 -1.09 1.48 -1.97 C 1.72 -2.78 1.83 -3.08 2 -3.31 C 2.25 -3.7 2.58 -3.95 2.84 -3.94 Z M 2.84 -3.94 "/>
+</g>
+<g id="glyph-4-0">
+</g>
+<g id="glyph-5-0">
+<path d="M 0.75 3.23 L -1.19 3.23 C -0.88 2.58 -0.53 1.63 -0.16 0.39 L 0.73 -2.66 C 1.08 -3.78 1.39 -4.62 1.69 -5.17 C 1.98 -5.72 2.35 -6.14 2.81 -6.42 C 3.27 -6.71 3.8 -6.86 4.42 -6.86 C 5.35 -6.86 6.04 -6.62 6.5 -6.16 C 6.97 -5.7 7.2 -5.11 7.2 -4.41 C 7.2 -3.32 6.82 -2.28 6.06 -1.28 C 5.3 -0.29 4.33 0.2 3.14 0.2 C 2.61 0.2 2.18 0.09 1.86 -0.14 L 1.5 1.14 C 1.26 1.95 1.01 2.65 0.75 3.23 Z M 2.05 -0.7 C 2.27 -0.45 2.55 -0.33 2.88 -0.33 C 3.26 -0.33 3.62 -0.5 3.95 -0.86 C 4.29 -1.21 4.6 -1.88 4.91 -2.88 C 5.22 -3.86 5.38 -4.66 5.38 -5.25 C 5.38 -5.58 5.3 -5.86 5.14 -6.09 C 4.98 -6.32 4.76 -6.44 4.47 -6.44 C 4.18 -6.44 3.94 -6.31 3.77 -6.06 C 3.6 -5.81 3.36 -5.19 3.06 -4.19 Z M 2.05 -0.7 "/>
+</g>
+</g>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 156.5 296.5 L 455.5 296.5 L 455.5 495.5 L 156.5 495.5 Z M 156.5 296.5 "/>
+</clipPath>
+<clipPath id="clip-1">
+<path clip-rule="nonzero" d="M 0.5 0.5 L 299.5 0.5 L 299.5 199.5 L 0.5 199.5 Z M 0.5 0.5 "/>
+</clipPath>
+<clipPath id="clip-2">
+<path clip-rule="nonzero" d="M 0.5 93 L 299.5 93 L 299.5 111 L 0.5 111 Z M 0.5 93 "/>
+</clipPath>
+<clipPath id="clip-3">
+<rect x="0" y="0" width="300" height="200"/>
+</clipPath>
+<g id="source-5" clip-path="url(#clip-3)">
+<g clip-path="url(#clip-1)">
+<rect x="-290.64" y="-470.24" width="881.28" height="1140.48" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+<g fill="rgb(100%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-0-0" x="251.86" y="13.92"/>
+</g>
+<g fill="rgb(100%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-1-0" x="261.94" y="13.92"/>
+</g>
+<path fill-rule="evenodd" fill="rgb(77.6%, 85.1%, 94.5%)" fill-opacity="1" d="M 1.52 198.06 L 20.72 198.06 L 20.72 6.92 L 1.52 6.92 Z M 1.52 198.06 "/>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 4.74 17.27 C 4.74 13.75 7.6 10.88 11.12 10.88 C 14.64 10.88 17.5 13.75 17.5 17.27 C 17.5 20.78 14.64 23.64 11.12 23.64 C 7.6 23.64 4.74 20.78 4.74 17.27 Z M 4.74 17.27 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 14.86 129.91 L 14.86 125.66 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 12.74 127.78 L 16.99 127.78 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 4.74 33.88 C 4.74 30.35 7.6 27.48 11.12 27.48 C 14.64 27.48 17.5 30.35 17.5 33.88 C 17.5 37.38 14.64 40.25 11.12 40.25 C 7.6 40.25 4.74 37.38 4.74 33.88 Z M 4.74 33.88 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 14.86 118.84 L 14.86 114.59 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 12.74 116.71 L 16.99 116.71 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 4.74 50.48 C 4.74 46.95 7.6 44.09 11.12 44.09 C 14.64 44.09 17.5 46.95 17.5 50.48 C 17.5 53.99 14.64 56.85 11.12 56.85 C 7.6 56.85 4.74 53.99 4.74 50.48 Z M 4.74 50.48 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 14.86 107.77 L 14.86 103.52 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 12.74 105.64 L 16.99 105.64 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 4.74 67.07 C 4.74 63.55 7.6 60.7 11.12 60.7 C 14.64 60.7 17.5 63.55 17.5 67.07 C 17.5 70.6 14.64 73.45 11.12 73.45 C 7.6 73.45 4.74 70.6 4.74 67.07 Z M 4.74 67.07 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 14.86 96.7 L 14.86 92.45 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 12.74 94.57 L 16.99 94.57 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 4.74 102.4 C 4.74 98.88 7.6 96.02 11.12 96.02 C 14.64 96.02 17.5 98.88 17.5 102.4 C 17.5 105.92 14.64 108.77 11.12 108.77 C 7.6 108.77 4.74 105.92 4.74 102.4 Z M 4.74 102.4 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 14.86 73.15 L 14.86 68.9 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 12.74 71.02 L 16.99 71.02 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(77.6%, 85.1%, 94.5%)" fill-opacity="1" d="M 277.81 198.06 L 297.01 198.06 L 297.01 6.92 L 277.81 6.92 Z M 277.81 198.06 "/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 281.04 17.27 C 281.04 13.75 283.9 10.88 287.41 10.88 C 290.94 10.88 293.8 13.75 293.8 17.27 C 293.8 20.78 290.94 23.64 287.41 23.64 C 283.9 23.64 281.04 20.78 281.04 17.27 Z M 281.04 17.27 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 196.95 127.78 L 201.2 127.78 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 281.04 33.88 C 281.04 30.35 283.9 27.48 287.41 27.48 C 290.94 27.48 293.8 30.35 293.8 33.88 C 293.8 37.38 290.94 40.25 287.41 40.25 C 283.9 40.25 281.04 37.38 281.04 33.88 Z M 281.04 33.88 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 196.95 116.71 L 201.2 116.71 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 281.04 50.48 C 281.04 46.95 283.9 44.09 287.41 44.09 C 290.94 44.09 293.8 46.95 293.8 50.48 C 293.8 53.99 290.94 56.85 287.41 56.85 C 283.9 56.85 281.04 53.99 281.04 50.48 Z M 281.04 50.48 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 196.95 105.64 L 201.2 105.64 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 281.04 67.07 C 281.04 63.55 283.9 60.7 287.41 60.7 C 290.94 60.7 293.8 63.55 293.8 67.07 C 293.8 70.6 290.94 73.45 287.41 73.45 C 283.9 73.45 281.04 70.6 281.04 67.07 Z M 281.04 67.07 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 196.95 94.57 L 201.2 94.57 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 281.04 102.4 C 281.04 98.88 283.9 96.02 287.41 96.02 C 290.94 96.02 293.8 98.88 293.8 102.4 C 293.8 105.92 290.94 108.77 287.41 108.77 C 283.9 108.77 281.04 105.92 281.04 102.4 Z M 281.04 102.4 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 196.95 71.02 L 201.2 71.02 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(99.2%, 91.8%, 85.5%)" fill-opacity="1" d="M 72.84 198.06 L 224.82 198.06 L 224.82 6.92 L 72.84 6.92 Z M 72.84 198.06 "/>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 205.56 17.27 C 205.56 13.75 208.41 10.88 211.94 10.88 C 215.46 10.88 218.31 13.75 218.31 17.27 C 218.31 20.78 215.46 23.64 211.94 23.64 C 208.41 23.64 205.56 20.78 205.56 17.27 Z M 205.56 17.27 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 148.75 129.91 L 148.75 125.66 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 146.63 127.78 L 150.88 127.78 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 205.56 50.48 C 205.56 46.95 208.41 44.09 211.94 44.09 C 215.46 44.09 218.31 46.95 218.31 50.48 C 218.31 53.99 215.46 56.85 211.94 56.85 C 208.41 56.85 205.56 53.99 205.56 50.48 Z M 205.56 50.48 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 148.75 107.77 L 148.75 103.52 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 146.63 105.64 L 150.88 105.64 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 205.56 102.4 C 205.56 98.88 208.41 96.02 211.94 96.02 C 215.46 96.02 218.31 98.88 218.31 102.4 C 218.31 105.92 215.46 108.77 211.94 108.77 C 208.41 108.77 205.56 105.92 205.56 102.4 Z M 205.56 102.4 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 148.75 73.15 L 148.75 68.9 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 146.63 71.02 L 150.88 71.02 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 80.25 17.27 C 80.25 13.75 83.1 10.88 86.62 10.88 C 90.15 10.88 93 13.75 93 17.27 C 93 20.78 90.15 23.64 86.62 23.64 C 83.1 23.64 80.25 20.78 80.25 17.27 Z M 80.25 17.27 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 63.08 127.78 L 67.33 127.78 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 80.25 50.48 C 80.25 46.95 83.1 44.09 86.62 44.09 C 90.15 44.09 93 46.95 93 50.48 C 93 53.99 90.15 56.85 86.62 56.85 C 83.1 56.85 80.25 53.99 80.25 50.48 Z M 80.25 50.48 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 63.08 105.64 L 67.33 105.64 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 80.25 102.4 C 80.25 98.88 83.1 96.02 86.62 96.02 C 90.15 96.02 93 98.88 93 102.4 C 93 105.92 90.15 108.77 86.62 108.77 C 83.1 108.77 80.25 105.92 80.25 102.4 Z M 80.25 102.4 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 63.08 71.02 L 67.33 71.02 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="nonzero" fill="rgb(100%, 0%, 0%)" fill-opacity="1" d="M 75.75 101.84 L 17.5 101.84 L 17.5 102.96 L 75.75 102.96 Z M 74.25 105.4 L 80.25 102.4 L 74.25 99.4 Z M 74.25 105.4 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 0%, 0%)" fill-opacity="1" d="M 75.75 49.91 L 17.5 49.91 L 17.5 51.03 L 75.75 51.03 Z M 74.25 53.48 L 80.25 50.48 L 74.25 47.48 Z M 74.25 53.48 "/>
+<path fill-rule="nonzero" fill="rgb(46.7%, 57.6%, 23.5%)" fill-opacity="1" d="M 201.06 16.7 L 93 16.7 L 93 17.82 L 201.06 17.82 Z M 199.56 20.27 L 205.56 17.27 L 199.56 14.27 Z M 199.56 20.27 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 0%, 0%)" fill-opacity="1" d="M 276.57 101.84 L 218.31 101.84 L 218.31 102.96 L 276.57 102.96 Z M 275.07 105.4 L 281.07 102.4 L 275.07 99.4 Z M 275.07 105.4 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 0%, 0%)" fill-opacity="1" d="M 276.54 51.03 L 218.31 51.03 L 218.31 49.91 L 276.54 49.91 Z M 275.04 47.48 L 281.04 50.48 L 275.04 53.48 Z M 275.04 47.48 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 0%, 0%)" fill-opacity="1" d="M 276.54 16.7 L 218.31 16.7 L 218.31 17.82 L 276.54 17.82 Z M 275.04 20.27 L 281.04 17.27 L 275.04 14.27 Z M 275.04 20.27 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 0%, 0%)" fill-opacity="1" d="M 276.54 66.51 L 17.5 66.51 L 17.5 67.64 L 276.54 67.64 Z M 275.04 70.07 L 281.04 67.07 L 275.04 64.07 Z M 275.04 70.07 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 0%, 0%)" fill-opacity="1" d="M 276.54 33.3 L 17.5 33.3 L 17.5 34.43 L 276.54 34.43 Z M 275.04 36.88 L 281.04 33.88 L 275.04 30.88 Z M 275.04 36.88 "/>
+<path fill-rule="nonzero" fill="rgb(46.7%, 57.6%, 23.5%)" fill-opacity="1" d="M 201.06 49.91 L 93 49.91 L 93 51.03 L 201.06 51.03 Z M 199.56 53.48 L 205.56 50.48 L 199.56 47.48 Z M 199.56 53.48 "/>
+<path fill-rule="nonzero" fill="rgb(46.7%, 57.6%, 23.5%)" fill-opacity="1" d="M 201.06 101.93 L 93 101.93 L 93 103.05 L 201.06 103.05 Z M 199.56 105.49 L 205.56 102.49 L 199.56 99.49 Z M 199.56 105.49 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 0%, 0%)" fill-opacity="1" d="M 75.75 16.7 L 17.5 16.7 L 17.5 17.82 L 75.75 17.82 Z M 74.25 20.27 L 80.25 17.27 L 74.25 14.27 Z M 74.25 20.27 "/>
+<g fill="rgb(46.7%, 57.6%, 23.5%)" fill-opacity="1">
+<use xlink:href="#glyph-0-1" x="189.18" y="13.92"/>
+</g>
+<g fill="rgb(46.7%, 57.6%, 23.5%)" fill-opacity="1">
+<use xlink:href="#glyph-1-0" x="198.23" y="13.92"/>
+</g>
+<g fill="rgb(58.4%, 21.6%, 20.8%)" fill-opacity="1">
+<use xlink:href="#glyph-2-0" x="105.56" y="60.04"/>
+</g>
+<g fill="rgb(58.4%, 21.6%, 20.8%)" fill-opacity="1">
+<use xlink:href="#glyph-3-0" x="111.68" y="63.32"/>
+</g>
+<g fill="rgb(58.4%, 21.6%, 20.8%)" fill-opacity="1">
+<use xlink:href="#glyph-4-0" x="115.64" y="63.32"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-5-0" x="27.45" y="10.22"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-3-1" x="35.37" y="13.46"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-4-0" x="39.69" y="13.46"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-5-0" x="101.75" y="10.22"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-3-1" x="109.67" y="13.46"/>
+<use xlink:href="#glyph-3-2" x="113.99" y="13.46"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-4-0" x="119.03" y="13.46"/>
+</g>
+<g clip-path="url(#clip-2)">
+<path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M -11.18 110.57 L 307.75 110.57 L 307.75 93.77 L -11.18 93.77 Z M -11.18 110.57 "/>
+</g>
+<g fill="rgb(9.02%, 21.6%, 36.9%)" fill-opacity="1">
+<use xlink:href="#glyph-0-2" x="251.86" y="116.27"/>
+</g>
+<g fill="rgb(9.02%, 21.6%, 36.9%)" fill-opacity="1">
+<use xlink:href="#glyph-1-0" x="262.66" y="116.27"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-2-1" x="27.45" y="113.97"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-3-1" x="35.37" y="117.24"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-4-0" x="39.69" y="117.24"/>
+</g>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 4.74 83.68 C 4.74 80.16 7.6 77.3 11.12 77.3 C 14.64 77.3 17.5 80.16 17.5 83.68 C 17.5 87.2 14.64 90.06 11.12 90.06 C 7.6 90.06 4.74 87.2 4.74 83.68 Z M 4.74 83.68 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 14.86 85.63 L 14.86 81.38 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 12.74 83.5 L 16.99 83.5 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 281.04 83.68 C 281.04 80.16 283.9 77.3 287.41 77.3 C 290.94 77.3 293.8 80.16 293.8 83.68 C 293.8 87.2 290.94 90.06 287.41 90.06 C 283.9 90.06 281.04 87.2 281.04 83.68 Z M 281.04 83.68 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 196.95 83.5 L 201.2 83.5 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 205.56 83.68 C 205.56 80.16 208.41 77.3 211.94 77.3 C 215.46 77.3 218.31 80.16 218.31 83.68 C 218.31 87.2 215.46 90.06 211.94 90.06 C 208.41 90.06 205.56 87.2 205.56 83.68 Z M 205.56 83.68 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 148.75 85.63 L 148.75 81.38 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 146.63 83.5 L 150.88 83.5 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 80.25 83.68 C 80.25 80.16 83.1 77.3 86.62 77.3 C 90.15 77.3 93 80.16 93 83.68 C 93 87.2 90.15 90.06 86.62 90.06 C 83.1 90.06 80.25 87.2 80.25 83.68 Z M 80.25 83.68 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 63.08 83.5 L 67.33 83.5 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="nonzero" fill="rgb(100%, 0%, 0%)" fill-opacity="1" d="M 75.75 83.12 L 17.5 83.12 L 17.5 84.24 L 75.75 84.24 Z M 74.25 86.68 L 80.25 83.68 L 74.25 80.68 Z M 74.25 86.68 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 0%, 0%)" fill-opacity="1" d="M 276.54 83.12 L 218.31 83.12 L 218.31 84.24 L 276.54 84.24 Z M 275.04 86.68 L 281.04 83.68 L 275.04 80.68 Z M 275.04 86.68 "/>
+<path fill-rule="nonzero" fill="rgb(46.7%, 57.6%, 23.5%)" fill-opacity="1" d="M 201.06 83.12 L 93 83.12 L 93 84.24 L 201.06 84.24 Z M 199.56 86.68 L 205.56 83.68 L 199.56 80.68 Z M 199.56 86.68 "/>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 4.74 120.71 C 4.74 117.19 7.6 114.34 11.12 114.34 C 14.64 114.34 17.5 117.19 17.5 120.71 C 17.5 124.23 14.64 127.09 11.12 127.09 C 7.6 127.09 4.74 124.23 4.74 120.71 Z M 4.74 120.71 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 14.86 60.94 L 14.86 56.69 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 12.74 58.82 L 16.99 58.82 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 4.74 137.32 C 4.74 133.8 7.6 130.94 11.12 130.94 C 14.64 130.94 17.5 133.8 17.5 137.32 C 17.5 140.84 14.64 143.7 11.12 143.7 C 7.6 143.7 4.74 140.84 4.74 137.32 Z M 4.74 137.32 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 14.86 49.87 L 14.86 45.62 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 12.74 47.74 L 16.99 47.74 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 4.74 153.92 C 4.74 150.4 7.6 147.54 11.12 147.54 C 14.64 147.54 17.5 150.4 17.5 153.92 C 17.5 157.44 14.64 160.3 11.12 160.3 C 7.6 160.3 4.74 157.44 4.74 153.92 Z M 4.74 153.92 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 14.86 38.8 L 14.86 34.55 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 12.74 36.67 L 16.99 36.67 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 4.74 170.52 C 4.74 167 7.6 164.15 11.12 164.15 C 14.64 164.15 17.5 167 17.5 170.52 C 17.5 174.05 14.64 176.9 11.12 176.9 C 7.6 176.9 4.74 174.05 4.74 170.52 Z M 4.74 170.52 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 14.86 27.73 L 14.86 23.48 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 12.74 25.61 L 16.99 25.61 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 281.04 120.71 C 281.04 117.19 283.9 114.34 287.41 114.34 C 290.94 114.34 293.8 117.19 293.8 120.71 C 293.8 124.23 290.94 127.09 287.41 127.09 C 283.9 127.09 281.04 124.23 281.04 120.71 Z M 281.04 120.71 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 196.95 58.82 L 201.2 58.82 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 281.04 137.32 C 281.04 133.8 283.9 130.94 287.41 130.94 C 290.94 130.94 293.8 133.8 293.8 137.32 C 293.8 140.84 290.94 143.7 287.41 143.7 C 283.9 143.7 281.04 140.84 281.04 137.32 Z M 281.04 137.32 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 196.95 47.74 L 201.2 47.74 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 281.04 153.92 C 281.04 150.4 283.9 147.54 287.41 147.54 C 290.94 147.54 293.8 150.4 293.8 153.92 C 293.8 157.44 290.94 160.3 287.41 160.3 C 283.9 160.3 281.04 157.44 281.04 153.92 Z M 281.04 153.92 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 196.95 36.67 L 201.2 36.67 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 281.04 170.52 C 281.04 167 283.9 164.15 287.41 164.15 C 290.94 164.15 293.8 167 293.8 170.52 C 293.8 174.05 290.94 176.9 287.41 176.9 C 283.9 176.9 281.04 174.05 281.04 170.52 Z M 281.04 170.52 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 196.95 25.61 L 201.2 25.61 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="nonzero" fill="rgb(31%, 50.6%, 74.1%)" fill-opacity="1" d="M 276.54 136.75 L 17.5 136.75 L 17.5 137.88 L 276.54 137.88 Z M 275.04 140.32 L 281.04 137.32 L 275.04 134.32 Z M 275.04 140.32 "/>
+<path fill-rule="evenodd" fill="rgb(90.2%, 72.5%, 72.2%)" fill-opacity="1" d="M 4.74 187.13 C 4.74 183.61 7.6 180.75 11.12 180.75 C 14.64 180.75 17.5 183.61 17.5 187.13 C 17.5 190.65 14.64 193.51 11.12 193.51 C 7.6 193.51 4.74 190.65 4.74 187.13 Z M 4.74 187.13 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 14.86 16.66 L 14.86 12.41 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 12.74 14.53 L 16.99 14.53 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="evenodd" fill="rgb(58.4%, 70.2%, 84.3%)" fill-opacity="1" d="M 281.04 187.13 C 281.04 183.61 283.9 180.75 287.41 180.75 C 290.94 180.75 293.8 183.61 293.8 187.13 C 293.8 190.65 290.94 193.51 287.41 193.51 C 283.9 193.51 281.04 190.65 281.04 187.13 Z M 281.04 187.13 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(31%, 50.6%, 74.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 196.95 14.53 L 201.2 14.53 " transform="matrix(1.5, 0, 0, -1.5, -11.18, 208.93)"/>
+<path fill-rule="nonzero" fill="rgb(31%, 50.6%, 74.1%)" fill-opacity="1" d="M 276.54 153.36 L 17.5 153.36 L 17.5 154.48 L 276.54 154.48 Z M 275.04 156.92 L 281.04 153.92 L 275.04 150.92 Z M 275.04 156.92 "/>
+<path fill-rule="nonzero" fill="rgb(31%, 50.6%, 74.1%)" fill-opacity="1" d="M 276.54 169.96 L 17.5 169.96 L 17.5 171.09 L 276.54 171.09 Z M 275.04 173.52 L 281.04 170.52 L 275.04 167.52 Z M 275.04 173.52 "/>
+<path fill-rule="nonzero" fill="rgb(31%, 50.6%, 74.1%)" fill-opacity="1" d="M 276.54 186.57 L 17.5 186.57 L 17.5 187.69 L 276.54 187.69 Z M 275.04 190.13 L 281.04 187.13 L 275.04 184.13 Z M 275.04 190.13 "/>
+<path fill-rule="nonzero" fill="rgb(31%, 50.6%, 74.1%)" fill-opacity="1" d="M 276.54 120.15 L 17.5 120.15 L 17.5 121.27 L 276.54 121.27 Z M 275.04 123.71 L 281.04 120.71 L 275.04 117.71 Z M 275.04 123.71 "/>
+</g>
+</defs>
+<g clip-path="url(#clip-0)">
+<use xlink:href="#source-5" transform="matrix(1, 0, 0, 1, 156, 296)"/>
+</g>
+</svg>
