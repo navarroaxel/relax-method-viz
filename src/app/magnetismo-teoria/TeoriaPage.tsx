@@ -690,19 +690,6 @@ function TeoriaContent() {
         </div>
         <p className={BODY}>
           {deck.intro} Tu progreso se guarda en este navegador.
-          {deck.examsHref && (
-            <>
-              {" "}
-              Para leer la teoría por tema, andá a{" "}
-              <Link
-                href={deck.examsHref}
-                className="text-blue-700 hover:underline dark:text-blue-300"
-              >
-                Exámenes
-              </Link>
-              .
-            </>
-          )}
         </p>
         <div className="flex items-center gap-3">
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
@@ -726,22 +713,32 @@ function TeoriaContent() {
         </div>
       </header>
 
-      <nav className="flex gap-1 border-b border-zinc-200 dark:border-zinc-700">
-        {modes.map((m) => (
-          <button
-            key={m.id}
-            type="button"
-            onClick={() => setMode(m.id)}
-            className={`-mb-px border-b-2 px-3 py-2 text-sm ${
-              mode === m.id
-                ? "border-blue-600 font-medium text-blue-700 dark:text-blue-400"
-                : "border-transparent text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-            }`}
+      <div className="flex items-end justify-between gap-3 border-b border-zinc-200 dark:border-zinc-700">
+        <nav className="flex gap-1">
+          {modes.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => setMode(m.id)}
+              className={`-mb-px border-b-2 px-3 py-2 text-sm ${
+                mode === m.id
+                  ? "border-blue-600 font-medium text-blue-700 dark:text-blue-400"
+                  : "border-transparent text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </nav>
+        {deck.examsHref && (
+          <Link
+            href={deck.examsHref}
+            className="mb-1 shrink-0 rounded-md border border-blue-600 px-3 py-1.5 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-400 dark:text-blue-300 dark:hover:bg-blue-950"
           >
-            {m.label}
-          </button>
-        ))}
-      </nav>
+            Leer teoría por tema →
+          </Link>
+        )}
+      </div>
       <p className={BODY}>{current?.help}</p>
 
       {mode === "cards" && <Flashcards boxes={boxes} />}
