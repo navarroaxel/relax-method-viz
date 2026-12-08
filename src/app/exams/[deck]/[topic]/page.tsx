@@ -102,9 +102,7 @@ export default async function TopicPage({ params }: { params: Params }) {
 
       {t.notes.length > 0 && (
         <aside className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm dark:border-blue-900 dark:bg-blue-950/40">
-          <span className="font-medium">
-            Para profundizar, este tema corresponde en las notas a:
-          </span>
+          <span className="font-medium">Fuente (notas de clase):</span>
           <ul className="mt-1 flex flex-col gap-0.5">
             {t.notes.map((n) => {
               const s = SECTIONS.find((x) => x.id === n.section);
