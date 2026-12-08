@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 import { GitHubLink } from "@/components/GitHubLink";
@@ -7,6 +8,7 @@ import { checkAnswer, parseNumber } from "@/lib/teoriaExercises";
 import { shuffleSeeded } from "@/lib/teoriaStudy";
 
 import { Rich, Tex } from "../magnetismo-teoria/Tex";
+import { examHref } from "./examGroups";
 import { EXERCISES, type Exercise, type Params } from "./exercises";
 import { ExerciseFigure, SolutionFigure } from "./Figures";
 
@@ -29,58 +31,13 @@ function chipLabel(e: Exercise): string {
   return num ? `#${num} ${e.title}` : e.title;
 }
 
-/** Dos niveles: de dónde salen los ejercicios y de qué parte de la materia. */
-const SECTIONS: {
-  id: "guia" | "parciales";
-  label: string;
-  groups: { id: Group; label: string }[];
-}[] = [
-  {
-    id: "guia",
-    label: "Guía de ejercicios",
-    groups: [
-      { id: "guia1", label: "Electrostática (1 al 24)" },
-      { id: "guia", label: "Electromagnetismo (25 en adelante)" },
-    ],
-  },
-  {
-    id: "parciales",
-    label: "Parciales resueltos",
-    groups: [
-      { id: "parciales1", label: "1P · Electrostática" },
-      { id: "parciales", label: "2P · Electromagnetismo" },
-    ],
-  },
+/** La guía, dividida por parte de la materia. Los parciales viven en /exams. */
+const GROUPS: { id: Group; label: string }[] = [
+  { id: "guia1", label: "Electrostática (1 al 24)" },
+  { id: "guia", label: "Electromagnetismo (25 en adelante)" },
 ];
-const GROUPS = SECTIONS.flatMap((s) => s.groups);
-const sectionOf = (g: Group) =>
-  SECTIONS.find((s) => s.groups.some((x) => x.id === g)) ?? SECTIONS[0]!;
 
-/** Parciales: «1P 2024-12-09 · P4 / …» → «1P · 9/12/2024». Guía: sin rótulo. */
-function examLabel(e: Exercise): string | undefined {
-  const m = /^(\dP) (\d{4})-(\d{2})-(\d{2})/.exec(e.source);
-  return m ? `${m[1]} · ${Number(m[4])}/${Number(m[3])}/${m[2]}` : undefined;
-}
-
-const isoDate = (e: Exercise) => /\d{4}-\d{2}-\d{2}/.exec(e.source)?.[0] ?? "";
-
-/** Agrupa (conservando el orden) por examen; los más recientes primero. */
-function byExam(list: Exercise[]): { label?: string; items: Exercise[] }[] {
-  const out: { label?: string; items: Exercise[] }[] = [];
-  for (const e of list) {
-    const label = examLabel(e);
-    const g = out.find((x) => x.label === label);
-    if (g) g.items.push(e);
-    else out.push({ label, items: [e] });
-  }
-  return out.some((g) => g.label)
-    ? out.sort((a, b) =>
-        isoDate(b.items[0]!).localeCompare(isoDate(a.items[0]!)),
-      )
-    : out;
-}
-
-function ExerciseView({ exercise }: { exercise: Exercise }) {
+export function ExerciseView({ exercise }: { exercise: Exercise }) {
   const [params, setParams] = useState<Params>(exercise.original);
   const [variant, setVariant] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -326,7 +283,6 @@ export function EjerciciosPage() {
   const list = EXERCISES.filter((e) => e.group === group);
   const [id, setId] = useState(list[0]?.id ?? "");
   const exercise = list.find((e) => e.id === id) ?? list[0];
-  const section = sectionOf(group);
 
   const select = (g: Group, exId?: string) => {
     setGroup(g);
@@ -335,14 +291,23 @@ export function EjerciciosPage() {
       ? (exId as string)
       : first;
     setId(next);
-    // Enlace compartible: #parciales1 o #parciales1/p3 (sin recargar la página).
+    // Enlace compartible: #guia1 o #guia1/g5 (sin recargar la página).
     history.replaceState(null, "", `#${g}${next === first ? "" : `/${next}`}`);
   };
 
-  // Deep links: /ejercicios#parciales1 or #parciales1/<id>.
+  // Deep links: /ejercicios#guia1 or #guia1/<id>. Los viejos #parciales1 y
+  // #parciales (con o sin id) ahora viven en /exams.
   useEffect(() => {
     const fromHash = () => {
       const [gid, exId] = window.location.hash.slice(1).split("/");
+      const legacy = EXERCISES.filter(
+        (e) => e.group === "parciales1" || e.group === "parciales",
+      ).filter((e) => e.group === gid);
+      if (legacy.length > 0) {
+        const target = legacy.find((e) => e.id === exId) ?? legacy[0]!;
+        window.location.replace(examHref(target) ?? "/exams");
+        return;
+      }
       const g = GROUPS.find((x) => x.id === gid);
       if (!g) return;
       setGroup(g.id);
@@ -363,42 +328,26 @@ export function EjerciciosPage() {
       <header className="flex flex-col gap-2">
         <div className="flex items-start justify-between gap-3">
           <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
-            Ejercicios — práctica para el parcial
+            Guía de ejercicios resueltos
           </h1>
           <GitHubLink />
         </div>
         <p className={BODY}>
-          Problemas de la guía de TdC y de parciales 1P y 2P (solo los
-          resueltos). Cambiá los datos para no memorizar la cuenta: resolvelo,
-          comprobá el resultado y mirá la resolución paso a paso.
+          Problemas de la guía de TdC (solo los resueltos). Cambiá los datos
+          para no memorizar la cuenta: resolvelo, comprobá el resultado y mirá
+          la resolución paso a paso. Los parciales anteriores están en{" "}
+          <Link
+            href="/exams"
+            className="text-blue-700 hover:underline dark:text-blue-300"
+          >
+            Exámenes
+          </Link>
+          .
         </p>
       </header>
 
-      <div
-        role="tablist"
-        aria-label="Origen de los ejercicios"
-        className="flex gap-2"
-      >
-        {SECTIONS.map((sec) => (
-          <button
-            key={sec.id}
-            type="button"
-            role="tab"
-            aria-selected={section.id === sec.id}
-            onClick={() => select(sec.groups[0]!.id)}
-            className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${
-              section.id === sec.id
-                ? "border-blue-600 bg-blue-600 text-white"
-                : "border-zinc-300 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-200 dark:hover:bg-zinc-800"
-            }`}
-          >
-            {sec.label}
-          </button>
-        ))}
-      </div>
-
       <nav className="flex gap-1 border-b border-zinc-200 dark:border-zinc-700">
-        {section.groups.map((g) => (
+        {GROUPS.map((g) => (
           <button
             key={g.id}
             type="button"
@@ -417,32 +366,20 @@ export function EjerciciosPage() {
         ))}
       </nav>
 
-      <div className="flex flex-col gap-2">
-        {byExam(list).map((grp) => (
-          <div
-            key={grp.label ?? "all"}
-            className="flex flex-wrap items-center gap-1.5"
+      <div className="flex flex-wrap gap-1.5">
+        {list.map((e) => (
+          <button
+            key={e.id}
+            type="button"
+            onClick={() => select(group, e.id)}
+            className={`rounded-full border px-2.5 py-1 text-xs ${
+              e.id === exercise?.id
+                ? "border-blue-500 bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200"
+                : "border-zinc-300 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            }`}
           >
-            {grp.label && (
-              <span className="mr-1 w-28 shrink-0 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-                {grp.label}
-              </span>
-            )}
-            {grp.items.map((e) => (
-              <button
-                key={e.id}
-                type="button"
-                onClick={() => select(group, e.id)}
-                className={`rounded-full border px-2.5 py-1 text-xs ${
-                  e.id === exercise?.id
-                    ? "border-blue-500 bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200"
-                    : "border-zinc-300 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                }`}
-              >
-                {chipLabel(e)}
-              </button>
-            ))}
-          </div>
+            {chipLabel(e)}
+          </button>
         ))}
       </div>
 

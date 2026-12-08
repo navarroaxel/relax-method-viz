@@ -9,6 +9,8 @@ interface Item {
   href: string;
   es: string;
   en: string;
+  /** Otras rutas que resaltan este ítem (p. ej. la teoría dentro de Exámenes). */
+  also?: string[];
 }
 
 interface Group {
@@ -27,25 +29,15 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    es: "Teoría",
-    en: "Theory",
-    items: [
-      {
-        href: "/electrostatica-teoria",
-        es: "Electrostática",
-        en: "Electrostatics",
-      },
-      {
-        href: "/magnetismo-teoria",
-        es: "Electromagnetismo",
-        en: "Electromagnetism",
-      },
-    ],
-  },
-  {
     es: "",
     en: "",
     items: [
+      {
+        href: "/exams",
+        es: "Exámenes",
+        en: "Exams",
+        also: ["/electrostatica-teoria", "/magnetismo-teoria"],
+      },
       { href: "/notes", es: "Notas de clase", en: "Class notes" },
       { href: "/ejercicios", es: "Ejercicios", en: "Exercises" },
     ],
@@ -81,9 +73,9 @@ export function SiteNav() {
               </span>
             )}
             {g.items.map((it) => {
-              const active =
-                path === it.href ||
-                (it.href !== "/" && path.startsWith(`${it.href}/`));
+              const active = [it.href, ...(it.also ?? [])].some(
+                (h) => path === h || (h !== "/" && path.startsWith(`${h}/`)),
+              );
               return (
                 <Link
                   key={it.href}

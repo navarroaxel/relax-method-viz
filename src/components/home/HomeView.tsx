@@ -23,36 +23,24 @@ interface Section {
 
 const SECTIONS: Section[] = [
   {
-    id: "theory",
-    heading: "home.theory.heading",
-    desc: "home.theory.desc",
+    id: "exams",
+    heading: "home.exams.heading",
+    desc: "home.exams.desc",
     entries: [
       {
-        href: "/electrostatica-teoria",
-        title: "home.theory.es",
-        desc: "home.theory.es_desc",
+        href: "/exams#h-parciales1",
+        title: "home.exams.p1",
+        desc: "home.exams.p1_desc",
       },
       {
-        href: "/magnetismo-teoria",
-        title: "home.theory.em",
-        desc: "home.theory.em_desc",
-      },
-    ],
-  },
-  {
-    id: "exercises",
-    heading: "home.ex.heading",
-    desc: "home.ex.desc",
-    entries: [
-      {
-        href: "/ejercicios#parciales1",
-        title: "home.ex.p1",
-        desc: "home.ex.p1_desc",
+        href: "/exams#h-parciales",
+        title: "home.exams.p2",
+        desc: "home.exams.p2_desc",
       },
       {
-        href: "/ejercicios#parciales",
-        title: "home.ex.p2",
-        desc: "home.ex.p2_desc",
+        href: "/ejercicios",
+        title: "home.exams.guide",
+        desc: "home.exams.guide_desc",
       },
     ],
   },
@@ -132,7 +120,7 @@ export function HomeView({ theoryCount, exerciseCount }: HomeViewProps) {
             {t("home.cta_sim")} →
           </Link>
           <Link
-            href="/ejercicios#guia1"
+            href="/ejercicios"
             className="rounded-md border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
           >
             {t("home.cta_study")}

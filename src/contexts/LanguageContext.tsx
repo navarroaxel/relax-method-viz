@@ -33,28 +33,23 @@ const ES = {
   "home.sim.desc":
     "Dibujá conductores, asignales un potencial y mirá cómo converge el campo en 2D o en un cubo 3D. Equipotenciales, líneas de campo, sondas y ondas AC.",
   "home.sim.link": "Simulador de campo",
-  "home.theory.heading": "Teoría",
-  "home.theory.desc":
-    "Resumen, tarjetas con repaso espaciado, cuestionarios y ejercicios de ordenar y relacionar para cada parcial.",
-  "home.theory.es": "Electrostática",
-  "home.theory.es_desc":
-    "Primer parcial: campo y potencial, conductores, dieléctricos.",
-  "home.theory.em": "Electromagnetismo",
-  "home.theory.em_desc": "Segundo parcial: magnetostática, inducción, ondas.",
+  "home.exams.heading": "Exámenes",
+  "home.exams.desc":
+    "Teoría por tema y parciales resueltos paso a paso, con datos que cambian, para el 1P y el 2P.",
+  "home.exams.p1": "1P · Electrostática",
+  "home.exams.p1_desc":
+    "Campo y potencial, conductores, dieléctricos: teoría y parciales resueltos.",
+  "home.exams.p2": "2P · Electromagnetismo",
+  "home.exams.p2_desc":
+    "Magnetostática, inducción, ondas: teoría y parciales resueltos.",
+  "home.exams.guide": "Guía de ejercicios",
+  "home.exams.guide_desc":
+    "Los problemas de la guía de TdC, resueltos y con datos que cambian.",
   "home.notes.heading": "Notas de clase",
   "home.notes.desc": "Apunte completo y navegable.",
   "home.notes.link": "Electromagnetismo clásico",
   "home.notes.link_desc":
     "Definiciones, campo eléctrico y magnético, Maxwell, relatividad y análisis vectorial.",
-  "home.ex.heading": "Ejercicios",
-  "home.ex.desc":
-    "Problemas de la guía y de parciales anteriores, con pasos de resolución y verificación numérica.",
-  "home.ex.p1": "Ejercicios 1P",
-  "home.ex.p1_desc":
-    "Electrostática: campo, potencial y conductores, con datos que cambian.",
-  "home.ex.p2": "Ejercicios 2P",
-  "home.ex.p2_desc":
-    "Electromagnetismo: magnetostática e inducción, con datos que cambian.",
   "home.labs.heading": "Laboratorios",
   "home.labs.desc":
     "Informes de dos experiencias de banco con datos reales registrados con CASSY.",
@@ -230,29 +225,24 @@ const EN: Record<TranslationKey, string> = {
   "home.sim.desc":
     "Draw conductors, assign them a potential and watch the field converge in 2D or in a 3D cube. Equipotentials, field lines, probes and AC waves.",
   "home.sim.link": "Field simulator",
-  "home.theory.heading": "Theory",
-  "home.theory.desc":
-    "Summary, spaced-repetition flashcards, quizzes and ordering/matching exercises for each exam.",
-  "home.theory.es": "Electrostatics",
-  "home.theory.es_desc":
-    "First exam: field and potential, conductors, dielectrics.",
-  "home.theory.em": "Electromagnetism",
-  "home.theory.em_desc": "Second exam: magnetostatics, induction, waves.",
+  "home.exams.heading": "Exams",
+  "home.exams.desc":
+    "Theory by topic and past exams solved step by step, with changing data, for the 1P and the 2P.",
+  "home.exams.p1": "1P · Electrostatics",
+  "home.exams.p1_desc":
+    "Field and potential, conductors, dielectrics: theory and solved exams.",
+  "home.exams.p2": "2P · Electromagnetism",
+  "home.exams.p2_desc":
+    "Magnetostatics, induction, waves: theory and solved exams.",
+  "home.exams.guide": "Exercise guide",
+  "home.exams.guide_desc":
+    "The course guide problems, solved, with changing data.",
   "home.notes.heading": "Class notes",
   "home.notes.desc":
     "The course textbook, complete and browsable: definitions, electric and magnetic fields, Maxwell, relativity and vector analysis.",
   "home.notes.link": "Classical electromagnetism",
   "home.notes.link_desc":
     "Class notes by Jorge Recchini and Federico Muiño, with figures and formulas.",
-  "home.ex.heading": "Exercises",
-  "home.ex.desc":
-    "Problems from the guide and past exams, with step-by-step solutions and numeric checking.",
-  "home.ex.p1": "1P exercises",
-  "home.ex.p1_desc":
-    "Electrostatics: field, potential and conductors, with changing data.",
-  "home.ex.p2": "2P exercises",
-  "home.ex.p2_desc":
-    "Electromagnetism: magnetostatics and induction, with changing data.",
   "home.labs.heading": "Labs",
   "home.labs.desc":
     "Write-ups of two bench experiments with real data logged with CASSY.",

@@ -1124,4 +1124,6 @@ export interface Deck {
   pairSets: PairSet[];
   /** Clave de `localStorage` donde se guarda el progreso de este mazo. */
   storageKey: string;
+  /** Dónde se lee la teoría por tema (se enlaza desde la página de estudio). */
+  examsHref?: string;
 }

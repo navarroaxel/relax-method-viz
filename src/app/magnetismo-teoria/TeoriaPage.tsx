@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   createContext,
   useCallback,
@@ -40,14 +41,9 @@ const BTN_PRIMARY =
   "rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-40";
 const BODY = "text-sm leading-relaxed text-zinc-600 dark:text-zinc-300";
 
-type Mode = "summary" | "cards" | "quiz" | "order" | "match";
+type Mode = "cards" | "quiz" | "order" | "match";
 
 const MODES: { id: Mode; label: string; help: string }[] = [
-  {
-    id: "summary",
-    label: "Resumen",
-    help: "Todos los enunciados con su resolución completa, para leer o imprimir. Para practicar de memoria usá las tarjetas.",
-  },
   {
     id: "cards",
     label: "Tarjetas",
@@ -248,36 +244,6 @@ function Flashcards({ boxes }: { boxes: Boxes }) {
           </div>
         )}
       </section>
-    </div>
-  );
-}
-
-function Summary() {
-  const { cards } = useDeck();
-  return (
-    <div className="flex flex-col gap-3">
-      {cards.map((c) => (
-        <section key={c.id} className={`${CARD} flex flex-col gap-2`}>
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-            {c.question}
-          </h2>
-          <ol className="flex flex-col gap-2">
-            {c.steps.map((st, i) => (
-              <li key={i}>
-                <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  {i + 1}. <Rich text={st.hint} />
-                </div>
-                {st.tex && <Tex tex={st.tex} block />}
-                {st.body && (
-                  <p className={BODY}>
-                    <Rich text={st.body} />
-                  </p>
-                )}
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
     </div>
   );
 }
@@ -696,10 +662,9 @@ function TeoriaContent() {
   const { getBoxes, getServerBoxes, saveBoxes, subscribeBoxes } =
     getProgressStore(deck.storageKey);
   const boxes = useSyncExternalStore(subscribeBoxes, getBoxes, getServerBoxes);
-  const [mode, setMode] = useState<Mode>("summary");
+  const [mode, setMode] = useState<Mode>("cards");
   const modes = MODES.filter(
     (m) =>
-      m.id === "summary" ||
       m.id === "cards" ||
       (m.id === "quiz" && deck.quiz.length > 0) ||
       (m.id === "order" && orders.length > 0) ||
@@ -748,25 +713,34 @@ function TeoriaContent() {
         </div>
       </header>
 
-      <nav className="flex gap-1 border-b border-zinc-200 dark:border-zinc-700">
-        {modes.map((m) => (
-          <button
-            key={m.id}
-            type="button"
-            onClick={() => setMode(m.id)}
-            className={`-mb-px border-b-2 px-3 py-2 text-sm ${
-              mode === m.id
-                ? "border-blue-600 font-medium text-blue-700 dark:text-blue-400"
-                : "border-transparent text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-            }`}
+      <div className="flex items-end justify-between gap-3 border-b border-zinc-200 dark:border-zinc-700">
+        <nav className="flex gap-1">
+          {modes.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => setMode(m.id)}
+              className={`-mb-px border-b-2 px-3 py-2 text-sm ${
+                mode === m.id
+                  ? "border-blue-600 font-medium text-blue-700 dark:text-blue-400"
+                  : "border-transparent text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </nav>
+        {deck.examsHref && (
+          <Link
+            href={deck.examsHref}
+            className="mb-1 shrink-0 rounded-md border border-blue-600 px-3 py-1.5 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-400 dark:text-blue-300 dark:hover:bg-blue-950"
           >
-            {m.label}
-          </button>
-        ))}
-      </nav>
+            Leer teoría por tema →
+          </Link>
+        )}
+      </div>
       <p className={BODY}>{current?.help}</p>
 
-      {mode === "summary" && <Summary />}
       {mode === "cards" && <Flashcards boxes={boxes} />}
       {mode === "order" && exercise && (
         <>
