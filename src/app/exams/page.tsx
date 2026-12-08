@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Rich } from "../notes/Blocks";
-import { EXAM_PAGES } from "./exams";
+import { EXAM_PAGES, exerciseFor } from "./exams";
 import { DECKS, type DeckId, TOPICS } from "./theory";
 
 export const metadata: Metadata = {
@@ -18,6 +18,22 @@ const PARTIALS: { id: string; deck: DeckId }[] = [
   { id: "parciales1", deck: "1p" },
   { id: "parciales", deck: "2p" },
 ];
+
+/** Temas y problemas del examen, en una línea. */
+function summary(x: (typeof EXAM_PAGES)["1p"][number]): string {
+  if (!x.content) return x.items.map((e) => e.title).join(" · ");
+  const theory = x.content.theory.flatMap((t) => {
+    const topic = t.topic
+      ? TOPICS[x.deck].find((c) => c.slug === t.topic)
+      : undefined;
+    return topic ? [topic.card.title] : [];
+  });
+  const problems = x.content.problems.flatMap((p) => {
+    const e = exerciseFor(x, p.id, p.ref);
+    return e ? [e.title] : [];
+  });
+  return [...theory, ...problems].join(" · ");
+}
 
 export default function ExamsIndex() {
   return (
@@ -81,12 +97,13 @@ export default function ExamsIndex() {
                         {x.label.replace(" · ", " ")}
                       </h3>
                       <span className="shrink-0 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                        {x.items.length}{" "}
-                        {x.items.length === 1 ? "problema" : "problemas"}
+                        {x.content
+                          ? `${x.content.theory.length} T · ${x.content.problems.length} P`
+                          : `${x.items.length} problemas`}
                       </span>
                     </div>
                     <p className="mt-1 line-clamp-3 text-sm text-zinc-600 dark:text-zinc-300">
-                      {x.items.map((e) => e.title).join(" · ")}
+                      {summary(x)}
                     </p>
                   </Link>
                 );
