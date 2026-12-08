@@ -102,12 +102,14 @@ export default function ExamsIndex() {
         <h2 className="mb-3 text-lg font-semibold text-zinc-900 dark:text-zinc-100">
           Guía de ejercicios
         </h2>
-        <Link href="/ejercicios#guia1" className={CARD}>
-          <h3 className="text-xl font-semibold">Guía resuelta</h3>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-300">
-            Los problemas de la guía de TdC con datos variables, del 1 al 52.
-          </p>
-        </Link>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Link href="/ejercicios#guia1" className={CARD}>
+            <h3 className="text-xl font-semibold">Guía resuelta</h3>
+            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-300">
+              Los problemas de la guía de TdC con datos variables, del 1 al 52.
+            </p>
+          </Link>
+        </div>
       </section>
     </main>
   );
