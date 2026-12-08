@@ -81,7 +81,9 @@ export function SiteNav() {
               </span>
             )}
             {g.items.map((it) => {
-              const active = path === it.href;
+              const active =
+                path === it.href ||
+                (it.href !== "/" && path.startsWith(`${it.href}/`));
               return (
                 <Link
                   key={it.href}
