@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="587" height="420" viewBox="207.94 325.88 195.56 139.88">
+<defs>
+<filter id="filter-remove-color" x="0%" y="0%" width="100%" height="100%">
+<feColorMatrix color-interpolation-filters="sRGB" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0" />
+</filter>
+<filter id="filter-color-to-alpha" x="0%" y="0%" width="100%" height="100%">
+<feColorMatrix color-interpolation-filters="sRGB" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.21 0.72 0.07 0 0"/>
+</filter>
+<g>
+<g id="glyph-0-0">
+<path d="M 4.81 -1.33 C 4.7 -1.22 4.66 -1.14 4.55 -1 C 4.27 -0.64 4.12 -0.53 3.98 -0.53 C 3.81 -0.53 3.7 -0.69 3.62 -1.02 C 3.58 -1.14 3.58 -1.17 3.58 -1.2 C 3.28 -2.42 3.14 -2.97 3.14 -3.16 C 3.69 -4.09 4.09 -4.61 4.31 -4.61 C 4.39 -4.61 4.5 -4.56 4.61 -4.5 C 4.75 -4.42 4.83 -4.41 4.94 -4.41 C 5.17 -4.41 5.34 -4.58 5.34 -4.83 C 5.34 -5.09 5.14 -5.27 4.86 -5.27 C 4.33 -5.27 3.89 -4.84 3.05 -3.56 L 2.92 -4.22 C 2.75 -5.03 2.62 -5.27 2.3 -5.27 C 2.02 -5.27 1.64 -5.17 0.89 -4.92 C 0.83 -4.91 0.83 -4.91 0.77 -4.88 L 0.81 -4.7 C 1.28 -4.81 1.36 -4.83 1.48 -4.83 C 1.78 -4.83 1.86 -4.72 2.02 -4 L 2.36 -2.53 L 1.39 -1.14 C 1.14 -0.78 0.91 -0.56 0.78 -0.56 C 0.7 -0.56 0.58 -0.59 0.47 -0.67 C 0.31 -0.75 0.19 -0.78 0.08 -0.78 C -0.16 -0.78 -0.33 -0.61 -0.33 -0.38 C -0.33 -0.06 -0.09 0.12 0.28 0.12 C 0.64 0.12 0.78 0.03 1.39 -0.69 C 1.7 -1.09 1.97 -1.45 2.47 -2.11 L 2.83 -0.67 C 2.97 -0.05 3.12 0.12 3.52 0.12 C 3.97 0.12 4.28 -0.16 4.97 -1.23 Z M 4.81 -1.33 "/>
+</g>
+<g id="glyph-1-0">
+<path d="M 3.28 -0.95 L 3.2 -0.98 C 2.94 -0.58 2.86 -0.53 2.55 -0.53 L 0.89 -0.53 L 2.05 -1.75 C 2.67 -2.39 2.94 -2.92 2.94 -3.45 C 2.94 -4.14 2.38 -4.67 1.66 -4.67 C 1.28 -4.67 0.91 -4.53 0.66 -4.25 C 0.44 -4.02 0.33 -3.8 0.22 -3.3 L 0.36 -3.27 C 0.64 -3.95 0.88 -4.17 1.36 -4.17 C 1.95 -4.17 2.34 -3.77 2.34 -3.19 C 2.34 -2.64 2.02 -2 1.44 -1.39 L 0.2 -0.08 L 0.2 0 L 2.91 0 Z M 3.28 -0.95 "/>
+</g>
+<g id="glyph-2-0">
+<path d="M 3.05 -8.09 C 2.38 -8.09 1.88 -7.91 1.44 -7.47 C 0.73 -6.8 0.28 -5.42 0.28 -4.02 C 0.28 -2.7 0.69 -1.31 1.25 -0.64 C 1.69 -0.12 2.3 0.17 3 0.17 C 3.61 0.17 4.12 -0.03 4.55 -0.45 C 5.25 -1.11 5.7 -2.5 5.7 -3.95 C 5.7 -6.41 4.61 -8.09 3.05 -8.09 Z M 3 -7.78 C 4.02 -7.78 4.55 -6.42 4.55 -3.92 C 4.55 -1.42 4.02 -0.14 3 -0.14 C 1.97 -0.14 1.44 -1.42 1.44 -3.91 C 1.44 -6.47 1.97 -7.78 3 -7.78 Z M 3 -7.78 "/>
+</g>
+<g id="glyph-3-0">
+<path d="M 8.23 -7.81 L 6.02 -7.81 L 6.02 -7.62 C 6.55 -7.56 6.77 -7.44 6.77 -7.22 C 6.77 -6.98 6.53 -6.48 6.14 -5.8 L 3.67 -1.53 L 2.89 -6.83 C 2.88 -6.89 2.88 -6.94 2.88 -7.02 C 2.88 -7.42 3.05 -7.53 3.8 -7.62 L 3.8 -7.81 L 0.91 -7.81 L 0.91 -7.62 C 1.58 -7.55 1.61 -7.52 1.86 -6.02 L 2.88 0.22 L 3.09 0.22 L 7.56 -7.14 C 7.77 -7.47 7.95 -7.61 8.23 -7.62 Z M 8.23 -7.81 "/>
+</g>
+<g id="glyph-4-0">
+<path d="M 0.22 -4.44 L 6.36 -4.44 L 6.36 -3.88 L 0.22 -3.88 Z M 0.22 -2.25 L 6.36 -2.25 L 6.36 -1.67 L 0.22 -1.67 Z M 0.22 -2.25 "/>
+</g>
+<g id="glyph-5-0">
+<path d="M 3.23 -3.23 L 3.52 -4.61 L 3.36 -4.61 C 3.27 -4.47 3.2 -4.44 3.05 -4.44 C 2.95 -4.44 2.88 -4.45 2.73 -4.52 C 2.58 -4.58 2.36 -4.61 2.14 -4.61 C 1.42 -4.61 0.91 -4.12 0.91 -3.45 C 0.91 -3.08 1.02 -2.88 1.42 -2.44 C 1.45 -2.41 1.58 -2.28 1.7 -2.14 C 1.81 -2.03 1.91 -1.92 1.97 -1.86 C 2.3 -1.52 2.38 -1.33 2.38 -1.03 C 2.38 -0.52 2 -0.12 1.48 -0.12 C 0.91 -0.12 0.48 -0.61 0.48 -1.28 C 0.48 -1.33 0.48 -1.36 0.48 -1.42 L 0.36 -1.44 L 0.12 0.11 L 0.25 0.11 C 0.3 -0.06 0.36 -0.12 0.5 -0.12 C 0.58 -0.12 0.69 -0.09 0.86 -0.03 C 1.19 0.08 1.38 0.12 1.58 0.12 C 2.38 0.12 2.98 -0.47 2.98 -1.27 C 2.98 -1.7 2.83 -1.97 2.2 -2.61 C 1.58 -3.23 1.52 -3.34 1.52 -3.67 C 1.52 -4.11 1.81 -4.38 2.27 -4.38 C 2.55 -4.38 2.75 -4.3 2.89 -4.12 C 3.05 -3.95 3.09 -3.72 3.11 -3.27 Z M 3.23 -3.23 "/>
+</g>
+<g id="glyph-6-0">
+<path d="M 1.91 -0.33 L 1.67 0.36 C 1.35 1.33 1.04 2.07 0.75 2.58 L -0.25 2.58 C -0.08 2.33 0.04 2.12 0.11 1.97 C 0.23 1.71 0.36 1.38 0.5 0.97 L 1.75 -2.77 C 2.02 -3.58 2.49 -4.24 3.16 -4.75 C 3.84 -5.26 4.57 -5.52 5.34 -5.52 C 6.23 -5.52 6.79 -5.2 7.03 -4.56 C 7.23 -4.07 7.22 -3.52 7.02 -2.91 C 6.79 -2.21 6.35 -1.56 5.72 -0.97 C 4.88 -0.2 4.03 0.19 3.16 0.19 C 2.84 0.19 2.57 0.14 2.34 0.05 C 2.2 -0.02 2.05 -0.15 1.91 -0.33 Z M 2.5 -2.09 C 2.31 -1.55 2.23 -1.18 2.25 -0.97 C 2.28 -0.76 2.4 -0.58 2.61 -0.44 C 2.82 -0.29 3.08 -0.22 3.41 -0.22 C 3.88 -0.22 4.35 -0.41 4.81 -0.78 C 5.28 -1.16 5.62 -1.69 5.84 -2.34 C 6.01 -2.84 6.05 -3.3 5.98 -3.72 C 5.92 -4.14 5.76 -4.46 5.5 -4.66 C 5.25 -4.86 4.95 -4.97 4.59 -4.97 C 4.14 -4.97 3.77 -4.8 3.45 -4.45 C 3.27 -4.24 3.05 -3.79 2.83 -3.08 Z M 2.5 -2.09 "/>
+</g>
+<g id="glyph-7-0">
+<path d="M 0.17 -4.78 C 0.33 -4.81 0.42 -4.83 0.55 -4.83 C 1.05 -4.83 1.27 -4.64 1.5 -4 C 1.83 -3.11 2.45 -0.55 2.45 -0.09 C 2.45 0.09 2.36 0.28 2.2 0.52 C 1.86 0.95 1.59 1.3 1.45 1.45 C 1.19 1.7 1.06 1.81 0.91 1.81 C 0.83 1.81 0.75 1.77 0.62 1.67 C 0.44 1.53 0.33 1.47 0.17 1.47 C -0.08 1.47 -0.28 1.67 -0.28 1.94 C -0.28 2.25 -0.03 2.47 0.33 2.47 C 1.09 2.47 2.64 0.69 3.94 -1.7 C 4.75 -3.17 5.09 -4.03 5.09 -4.61 C 5.09 -4.97 4.8 -5.27 4.44 -5.27 C 4.16 -5.27 3.97 -5.09 3.97 -4.83 C 3.97 -4.64 4.06 -4.52 4.3 -4.36 C 4.53 -4.23 4.61 -4.12 4.61 -3.95 C 4.61 -3.48 4.19 -2.56 3.16 -0.86 L 2.92 -2.25 C 2.73 -3.31 2.06 -5.27 1.89 -5.27 L 1.84 -5.27 C 1.81 -5.27 1.78 -5.27 1.73 -5.27 C 1.64 -5.25 1.19 -5.17 0.56 -5.06 C 0.5 -5.05 0.34 -5.02 0.17 -4.98 Z M 0.17 -4.78 "/>
+</g>
+<g id="glyph-8-0">
+<path d="M 0.97 -3.69 C 1.2 -4.28 1.39 -4.41 1.94 -4.41 L 3.67 -4.41 L -0.03 0.05 L 0.08 0.16 C 0.28 0 0.44 -0.06 0.62 -0.06 C 0.94 -0.06 1.31 0.09 1.88 0.44 C 2.47 0.81 2.86 0.97 3.22 0.97 C 3.81 0.97 4.33 0.53 4.33 0.06 C 4.33 -0.2 4.17 -0.38 3.92 -0.38 C 3.67 -0.38 3.52 -0.22 3.52 0.02 C 3.52 0.11 3.55 0.22 3.61 0.36 C 3.66 0.44 3.67 0.5 3.67 0.53 C 3.67 0.64 3.55 0.72 3.36 0.72 C 3.06 0.72 2.91 0.61 2.52 0.12 C 2 -0.56 1.77 -0.72 1.08 -0.88 L 4.53 -4.98 L 4.53 -5.11 L 1.14 -5.11 L 0.78 -3.73 Z M 0.97 -3.69 "/>
+</g>
+<g id="glyph-9-0">
+<path d="M 0.81 0 L 2.73 0 L 2.73 -0.11 C 2.19 -0.11 2.08 -0.19 2.06 -0.52 L 2.06 -4.67 L 2.02 -4.67 L 0.77 -4.05 L 0.77 -3.95 C 1.03 -4.06 1.2 -4.11 1.27 -4.11 C 1.41 -4.11 1.47 -4 1.47 -3.78 L 1.47 -0.64 C 1.45 -0.2 1.34 -0.11 0.81 -0.11 Z M 0.81 0 "/>
+</g>
+<g id="glyph-10-0">
+<path d="M 1.42 0 L 4.72 0 L 4.72 -0.17 C 3.8 -0.17 3.59 -0.31 3.58 -0.89 L 3.58 -8.06 L 3.48 -8.09 L 1.33 -7 L 1.33 -6.83 C 1.8 -7.02 2.08 -7.09 2.19 -7.09 C 2.44 -7.09 2.55 -6.92 2.55 -6.53 L 2.55 -1.11 C 2.53 -0.36 2.33 -0.19 1.42 -0.17 Z M 1.42 0 "/>
+</g>
+<g id="glyph-10-1">
+<path d="M 3.05 -8.09 C 2.39 -8.09 1.88 -7.91 1.44 -7.47 C 0.75 -6.8 0.28 -5.42 0.28 -4.02 C 0.28 -2.7 0.69 -1.31 1.25 -0.64 C 1.69 -0.12 2.3 0.17 3 0.17 C 3.61 0.17 4.12 -0.03 4.55 -0.45 C 5.25 -1.11 5.7 -2.5 5.7 -3.95 C 5.7 -6.41 4.61 -8.09 3.05 -8.09 Z M 3.02 -7.78 C 4.02 -7.78 4.55 -6.42 4.55 -3.92 C 4.55 -1.42 4.03 -0.14 3 -0.14 C 1.97 -0.14 1.44 -1.42 1.44 -3.91 C 1.44 -6.47 1.98 -7.78 3.02 -7.78 Z M 3.02 -7.78 "/>
+</g>
+<g id="glyph-10-2">
+<path d="M 8.36 -7.92 L 5.89 -7.92 L 5.89 -7.7 C 6.56 -7.64 6.77 -7.53 6.77 -7.19 C 6.77 -7 6.69 -6.67 6.55 -6.31 L 4.78 -1.92 L 2.97 -5.97 C 2.58 -6.86 2.48 -7.12 2.48 -7.3 C 2.48 -7.55 2.66 -7.64 3.03 -7.67 C 3.09 -7.67 3.22 -7.69 3.38 -7.7 L 3.38 -7.92 L 0.19 -7.92 L 0.19 -7.7 C 0.78 -7.67 0.95 -7.5 1.47 -6.44 L 4.41 0.12 L 4.59 0.12 L 7.25 -6.58 C 7.64 -7.53 7.78 -7.66 8.36 -7.7 Z M 8.36 -7.92 "/>
+</g>
+<g id="glyph-11-0">
+<path d="M 8.25 -7.81 L 6.02 -7.81 L 6.02 -7.62 C 6.56 -7.56 6.77 -7.44 6.77 -7.22 C 6.77 -6.98 6.55 -6.48 6.14 -5.8 L 3.67 -1.53 L 2.89 -6.83 C 2.88 -6.89 2.88 -6.94 2.88 -7.02 C 2.88 -7.42 3.05 -7.53 3.8 -7.62 L 3.8 -7.81 L 0.91 -7.81 L 0.91 -7.62 C 1.58 -7.55 1.61 -7.52 1.86 -6.02 L 2.88 0.22 L 3.11 0.22 L 7.58 -7.14 C 7.78 -7.47 7.97 -7.61 8.25 -7.62 Z M 8.25 -7.81 "/>
+</g>
+<g id="glyph-12-0">
+<path d="M 0.22 -4.44 L 6.36 -4.44 L 6.36 -3.88 L 0.22 -3.88 Z M 0.22 -2.25 L 6.36 -2.25 L 6.36 -1.67 L 0.22 -1.67 Z M 0.22 -2.25 "/>
+</g>
+<g id="glyph-13-0">
+<path d="M 3.05 -8.09 C 2.38 -8.09 1.88 -7.91 1.44 -7.47 C 0.73 -6.8 0.28 -5.42 0.28 -4.02 C 0.28 -2.7 0.69 -1.31 1.25 -0.64 C 1.69 -0.12 2.3 0.17 3 0.17 C 3.61 0.17 4.12 -0.03 4.55 -0.45 C 5.25 -1.11 5.7 -2.5 5.7 -3.95 C 5.7 -6.41 4.61 -8.09 3.05 -8.09 Z M 3 -7.78 C 4.02 -7.78 4.55 -6.42 4.55 -3.92 C 4.55 -1.42 4.02 -0.14 3 -0.14 C 1.97 -0.14 1.44 -1.42 1.44 -3.91 C 1.44 -6.47 1.97 -7.78 3 -7.78 Z M 3 -7.78 "/>
+</g>
+<g id="glyph-13-1">
+<path d="M 1.91 -8.09 C 0.8 -8.09 0.08 -7.41 0.08 -6.38 C 0.08 -5.41 0.8 -4.72 1.81 -4.72 C 2.86 -4.72 3.64 -5.48 3.64 -6.48 C 3.64 -7.44 2.92 -8.09 1.91 -8.09 Z M 1.8 -7.7 C 2.38 -7.7 2.77 -7.06 2.77 -6.16 C 2.77 -5.48 2.47 -5.11 1.92 -5.11 C 1.61 -5.11 1.39 -5.25 1.25 -5.52 C 1.05 -5.86 0.95 -6.34 0.95 -6.81 C 0.95 -7.34 1.28 -7.7 1.8 -7.7 Z M 1.8 -7.7 "/>
+</g>
+<g id="glyph-13-2">
+<path d="M 1.41 0 L 4.72 0 L 4.72 -0.17 C 3.8 -0.17 3.59 -0.31 3.58 -0.89 L 3.58 -8.06 L 3.48 -8.09 L 1.33 -7 L 1.33 -6.83 C 1.8 -7.02 2.08 -7.09 2.19 -7.09 C 2.44 -7.09 2.55 -6.92 2.55 -6.53 L 2.55 -1.11 C 2.53 -0.36 2.33 -0.19 1.41 -0.17 Z M 1.41 0 "/>
+</g>
+<g id="glyph-14-0">
+<path d="M 1.8 -3.83 C 2.3 -5.36 3.01 -6.54 3.91 -7.38 C 4.58 -8 5.25 -8.31 5.91 -8.31 C 6.55 -8.31 7 -8.01 7.25 -7.41 C 7.6 -6.57 7.54 -5.43 7.06 -3.98 C 6.6 -2.62 5.93 -1.54 5.05 -0.75 C 4.36 -0.12 3.69 0.19 3.03 0.19 C 2.68 0.19 2.38 0.1 2.14 -0.06 C 1.91 -0.24 1.73 -0.49 1.61 -0.81 C 1.49 -1.13 1.44 -1.48 1.44 -1.84 C 1.44 -2.47 1.55 -3.13 1.8 -3.83 Z M 6.02 -4.25 C 6.35 -5.26 6.52 -6.07 6.55 -6.69 C 6.55 -7.16 6.47 -7.5 6.28 -7.7 C 6.16 -7.85 5.97 -7.92 5.73 -7.92 C 5.47 -7.92 5.2 -7.82 4.91 -7.61 C 4.61 -7.41 4.33 -7.07 4.05 -6.58 C 3.77 -6.1 3.44 -5.32 3.05 -4.25 Z M 2.91 -3.86 C 2.7 -3.16 2.55 -2.54 2.45 -1.98 C 2.38 -1.57 2.38 -1.2 2.44 -0.89 C 2.47 -0.7 2.55 -0.54 2.7 -0.41 C 2.85 -0.28 3.02 -0.22 3.23 -0.22 C 3.48 -0.22 3.76 -0.33 4.06 -0.56 C 4.36 -0.8 4.66 -1.18 4.94 -1.69 C 5.23 -2.21 5.54 -2.93 5.88 -3.86 Z M 2.91 -3.86 "/>
+</g>
+<g id="glyph-15-0">
+<path d="M 0.22 -4.44 L 6.36 -4.44 L 6.36 -3.88 L 0.22 -3.88 Z M 0.22 -2.25 L 6.36 -2.25 L 6.36 -1.67 L 0.22 -1.67 Z M 0.22 -2.25 "/>
+</g>
+</g>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0 0 L 194 0 L 194 138 L 0 138 Z M 0 0 "/>
+</clipPath>
+<image id="source-8" x="0" y="0" width="126" height="158" xlink:href="data:image/png;base64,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"/>
+<mask id="mask-0">
+<g filter="url(#filter-remove-color)">
+<use xlink:href="#source-8" filter="url(#filter-color-to-alpha)" transform="matrix(0.36, 0, 0, 0.36, 70.1, 30.19)"/>
+</g>
+</mask>
+<image id="source-7" x="0" y="0" width="126" height="158" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAH4AAACeCAIAAAB7BSldAAAABmJLR0QA/wD/AP+gvaeTAAAAUUlEQVR4nO3BgQAAAADDoPlTn+AGVQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8A+nqAAGJtKpzAAAAAElFTkSuQmCC"/>
+<image id="source-14" x="0" y="0" width="126" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAH4AAAAwCAAAAADyGpFIAAAAAmJLR0QA/4ePzL8AAAUESURBVFiFtZhLb1tFFMfPOTM3bhsJAq3kVK4UFpGKaCWQYIEESP0AfIBKsOBLskNiAwteYlEhCqhq6QuaJoX0Jd+Z82AxM9dz/UjtYB/HE8u25vc/jzkzY4TT2PYFAAA/MgCAR2MAgOPj00yEK3x3D0Z+OLiwDWAAechjsvEjeQh34YGsFz/aHZ73IzAAq4ZaRD0bAjwKR08O7q4BP9odDi8ZdI/q5URCfz4EQEBAODh4fHDv1PjB/t7uqINOP4uEnoAKnv/w4PH92y9Wxg/3L19KlMSbskkYZvGJjoCdPb5z668V8Oevvrsz8dS0DOVpkxhUAcDML34jIuWB8OWtX+cpmMUPrr6/WzmsZmpqqulfp6FLQeV+cr7ym5AQiZCQkJ79cePpq/CjD674NHfHVU2jqVYKcgZyAUzoPdcJiZAoD4T3bv5+Ev7ytWHxOzNVVUUnZrosvqYTETkiInr+481F+L1re5AD3nElP4qGkoKu/Mrqx05A5ld4R0SOXBpe/PTbPPz2p29bBxcVFVERkfQiB2Ha+f7KS8VXRb/23Tlyzjly7vCboxn8Rx8PYMLOxpIFdAmoKg9q56F2v6q9LMBRgjvnnPPuxs/Sww+uv5UznuAsLMwFL73Q13mvGj9Cj18noOJ757x3/vnXxxV+eH2nwEWEWZiZmSUJSM6bduza837XRZhZfiUBjhx557zz3nsv393r8MMvBlDBOTLHwu9cLyuuangzHb8qAOgv/xKATPe++eE2APhCV9PCjpFjxovIBD5d7x180vWmBfSL0JFL7je+4ffsDoAH2P58ANl1jp0Veg9erXTroacrea4CIiLnnPeu8U3TvPP0CSDAZ/s58BxjjCHEkPDCOe69Uu/Q8wLfEzGTBcISAO+bpmnCt+rhyr6ZmQozhxhCG2IIkWPnupnpnHyfQM9NyADQYCYEqQBi02xt7f/u4UMzy763IbRtCDEkuoqpThX6NHbOcaN62zBp6XoxIQk5dt4LC++QP3/JzFSEObZt27ahDTEy8wRelviCdC+Ug3Wo0BAQULMAYfHCW2/63eJ8CKEdt20bQmTmtNKnN9WTwIuUYJKOlrqBIhGKc8oi2vgdMDNVjjG0bTtu2xAji+gk7HOOtKuqwJI5BERTJFV1qkp+kLxPsR+3bRsjc3J9JuqnNuuiAIaIaOkAYeyPDEyFJcYY2tC2oaKvh11LsCzA0MzMxv4wtRzmGEIIIcYoXEpujfAiAcGyADOD4B/881qKful2wqpaJ33NAgCTAACwsQO/p8IxhtCGEEIUUTGzzcCzldYsTPD9Uep6eXuRarFvygzAzFQCEMiXbN2psuwuG3QdAPK1iQ0I4OFXqcjyIa7o27ippf3+F/0kvbHKbft/mxkAOACAw2cXlSMzi6ip2eaF5B6U8HD090VIdNX0AW5UAJbkJjy8/PP1MyKp6stXNiYAO3rBA98/foNETTv6pjJQwSd4gJcP6Vy32jGflteuoAev8WDHh3QWCxvLhXGNCnAK3sMD2PN/dUDpjpB+oFijAkQEm55pduaz57a4VOE6jhsVZXaKeY7RmS1fjnpT19jVNWQAzt9DFsQVBw1Bfdqbc6tZjgsAuHj/OiGtviGn8y/Ty1o67L7yQrLQnCOk+Xfak2SUWV+5cy5T1I6IcM7l8qSILnleWX5NOXOARjAVhL5Z+mTpBK2+pBEBgMAAgKpisFMdTP8DiE5eCyB0rbAAAAAASUVORK5CYII="/>
+<mask id="mask-1">
+<g filter="url(#filter-remove-color)">
+<use xlink:href="#source-14" filter="url(#filter-color-to-alpha)" transform="matrix(0.36, 0, 0, 0.36, 70.1, 19.75)"/>
+</g>
+</mask>
+<image id="source-13" x="0" y="0" width="126" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAH4AAAAwCAIAAABYE1nDAAAABmJLR0QA/wD/AP+gvaeTAAAAKElEQVR4nO3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAAAA4G9HEAABfbQq8AAAAABJRU5ErkJggg=="/>
+<clipPath id="clip-1">
+<rect x="0" y="0" width="194" height="138"/>
+</clipPath>
+<g id="source-17" clip-path="url(#clip-1)">
+<g clip-path="url(#clip-0)">
+<rect x="-343.64" y="-501.24" width="881.28" height="1140.48" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+<path fill-rule="evenodd" fill="rgb(77.6%, 85.1%, 94.5%)" fill-opacity="1" d="M 2.06 115.33 L 66.48 58.64 L 189.14 58.64 L 124.73 115.33 Z M 2.06 115.33 "/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-0-0" x="28.45" y="135.59"/>
+</g>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 92.46 86.61 L 180.48 86.61 L 180.48 87.36 L 92.46 87.36 Z M 179.48 84.99 L 183.47 86.99 L 179.48 88.99 Z M 179.48 84.99 "/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-1-0" x="28.72" y="113.42"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-2-0" x="45.34" y="110.32"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-3-0" x="21.78" y="110.32"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-4-0" x="36.15" y="110.32"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-5-0" x="124.75" y="107.75"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-6-0" x="117.63" y="104.65"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-7-0" x="186.41" y="94.98"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-8-0" x="81.58" y="10.6"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-9-0" x="24.1" y="30.46"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-10-0" x="39.06" y="27.37"/>
+<use xlink:href="#glyph-10-1" x="45.05" y="27.37"/>
+<use xlink:href="#glyph-10-1" x="51.04" y="27.37"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-10-2" x="59.67" y="27.37"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-11-0" x="17.91" y="27.37"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-12-0" x="31" y="27.37"/>
+</g>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 92.59 86.71 L 41.85 130.84 L 42.34 131.41 L 93.08 87.27 Z M 41.54 128.96 L 39.83 133.1 L 44.16 131.98 Z M 41.54 128.96 "/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-13-0" x="144.72" y="20.11"/>
+<use xlink:href="#glyph-13-1" x="150.91" y="20.11"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-13-2" x="138.72" y="20.11"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-14-0" x="120.16" y="20.11"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#glyph-15-0" x="130.66" y="20.11"/>
+</g>
+<path fill-rule="evenodd" fill="rgb(31%, 50.6%, 74.1%)" fill-opacity="1" d="M 70.22 30.3 L 92.84 86.99 L 115.45 30.3 Z M 70.22 30.3 "/>
+<g mask="url(#mask-0)">
+<use xlink:href="#source-7" transform="matrix(0.36, 0, 0, 0.36, 70.1, 30.19)"/>
+</g>
+<path fill-rule="evenodd" fill="rgb(31%, 50.6%, 74.1%)" fill-opacity="1" d="M 70.22 28.37 C 70.22 23.67 80.34 19.87 92.84 19.87 C 105.32 19.87 115.45 23.67 115.45 28.37 C 115.45 33.07 105.32 36.88 92.84 36.88 C 80.34 36.88 70.22 33.07 70.22 28.37 Z M 70.22 28.37 "/>
+<g mask="url(#mask-1)">
+<use xlink:href="#source-13" transform="matrix(0.36, 0, 0, 0.36, 70.1, 19.75)"/>
+</g>
+<path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(22%, 36.5%, 54.1%)" stroke-opacity="1" stroke-miterlimit="10" d="M 83.76 112.46 C 83.76 117.16 93.88 120.96 106.38 120.96 C 118.87 120.96 128.99 117.16 128.99 112.46 C 128.99 107.76 118.87 103.95 106.38 103.95 C 93.88 103.95 83.76 107.76 83.76 112.46 Z M 83.76 112.46 " transform="matrix(1, 0, 0, -1, -13.53, 140.82)"/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 92.09 36.88 L 92.09 4.95 L 92.84 4.95 L 92.84 36.88 Z M 90.46 5.95 L 92.46 1.96 L 94.46 5.95 Z M 90.46 5.95 "/>
+<path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(60.8%, 73.3%, 34.9%)" stroke-opacity="1" stroke-dasharray="3 2.25" stroke-miterlimit="10" d="M 106.38 53.84 L 128.99 131.72 " transform="matrix(1, 0, 0, -1, -13.53, 140.82)"/>
+<path fill-rule="nonzero" fill="rgb(60.8%, 73.3%, 34.9%)" fill-opacity="1" d="M 93.02 13.04 L 95.02 13.11 L 95 13.61 L 93 13.54 Z M 96.53 13.21 L 98.19 13.38 L 98.54 13.43 L 98.45 13.92 L 98.14 13.88 L 96.48 13.71 Z M 100.02 13.67 L 100.75 13.8 L 101.98 14.08 L 101.88 14.57 L 100.66 14.29 L 99.93 14.17 Z M 103.46 14.43 L 105.38 15.01 L 105.23 15.49 L 103.32 14.91 Z M 106.8 15.51 L 108.16 16.01 L 108.68 16.25 L 108.46 16.71 L 108 16.48 L 106.64 15.98 Z M 110.04 16.89 L 110.14 16.94 L 109.93 17.39 L 109.82 17.34 Z M 110.04 14.93 L 112.72 18.5 L 108.25 18.51 Z M 110.04 14.93 "/>
+</g>
+</defs>
+<use xlink:href="#source-17" transform="matrix(1, 0, 0, 1, 209, 327)"/>
+</svg>

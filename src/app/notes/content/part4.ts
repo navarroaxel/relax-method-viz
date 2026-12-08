@@ -79,7 +79,7 @@ export const PART_4: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/5-01.webp",
+        src: "/notes/fig/5-01.svg",
         num: "5.1",
         caption:
           "Espira rectangular en presencia de un campo magnético variable.",
@@ -548,7 +548,7 @@ export const PART_4: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/6-01.webp",
+        src: "/notes/fig/6-01.svg",
         num: "6.1",
         caption: "Onda electromagnética plana en el espacio libre.",
       },
@@ -679,7 +679,7 @@ export const PART_4: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/6-02.webp",
+        src: "/notes/fig/6-02.svg",
         num: "6.2",
         caption: "Onda electromagnética plana en un medio material.",
       },

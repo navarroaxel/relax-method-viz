@@ -29,7 +29,7 @@ export const PART_5: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/7-01.webp",
+        src: "/notes/fig/7-01.svg",
         num: "7.1",
         caption: "Carga frente a conductor por el cual circula corriente.",
       },
@@ -59,7 +59,7 @@ export const PART_5: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/7-02.webp",
+        src: "/notes/fig/7-02.svg",
         num: "7.2",
         caption:
           "Carga en movimiento frente a conductor por el cual circula corriente.",
@@ -107,7 +107,7 @@ export const PART_5: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/7-03.webp",
+        src: "/notes/fig/7-03.svg",
         num: "7.3",
         caption: "Adición clásica de velocidades.",
       },
@@ -136,7 +136,7 @@ export const PART_5: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/7-04.webp",
+        src: "/notes/fig/7-04.svg",
         num: "7.4",
         caption: r`Partícula $p$ moviéndose a lo largo del eje $x$.`,
       },
@@ -201,7 +201,7 @@ export const PART_5: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/7-05.webp",
+        src: "/notes/fig/7-05.svg",
         num: "7.5",
         caption: "Dilatación del tiempo y contracción de la longitud.",
       },
@@ -273,13 +273,13 @@ export const PART_5: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/7-06.webp",
+        src: "/notes/fig/7-06.svg",
         num: "7.6",
         caption: "Simultaneidad de eventos. Sistema S.",
       },
       {
         t: "fig",
-        src: "/notes/fig/7-07.webp",
+        src: "/notes/fig/7-07.svg",
         num: "7.7",
         caption: "Simultaneidad de eventos. Sistema S’.",
       },
@@ -549,7 +549,7 @@ export const PART_5: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/7-08.webp",
+        src: "/notes/fig/7-08.svg",
         num: "7.8",
         caption:
           "Experimento realizado en un sistema acelerado vs en presencia de un campo gravitatorio.",
@@ -566,7 +566,7 @@ export const PART_5: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/7-09.webp",
+        src: "/notes/fig/7-09.svg",
         num: "7.9",
         caption: "Posición aparente de una estrella oculta tras el sol.",
       },

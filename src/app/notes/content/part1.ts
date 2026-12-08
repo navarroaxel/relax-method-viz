@@ -52,7 +52,7 @@ export const PART_1: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/1-01.webp",
+        src: "/notes/fig/1-01.svg",
         num: "1.1",
         caption: "Corrientes en la sección de un conductor.",
       },
@@ -258,7 +258,7 @@ export const PART_1: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-01.webp",
+        src: "/notes/fig/2-01.svg",
         num: "2.1",
         caption: "Campo eléctrico de una carga puntual.",
       },
@@ -280,7 +280,7 @@ export const PART_1: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-02.webp",
+        src: "/notes/fig/2-02.svg",
         num: "2.2",
         caption: "Campo eléctrico de una carga puntual fuera del origen.",
       },
@@ -302,7 +302,7 @@ export const PART_1: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-03.webp",
+        src: "/notes/fig/2-03.svg",
         num: "2.3",
         caption: "Fuerza electrostática entre dos cargas.",
       },
@@ -329,7 +329,7 @@ export const PART_1: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-04.webp",
+        src: "/notes/fig/2-04.svg",
         num: "2.4",
         caption: "Distribución continua de carga.",
       },
@@ -413,7 +413,7 @@ export const PART_1: Section[] = [
       { t: "p", text: r`Para un sistema de $n$ cargas:` },
       {
         t: "fig",
-        src: "/notes/fig/2-05.webp",
+        src: "/notes/fig/2-05.svg",
         num: "2.5",
         caption: "Potencial debido a un sistema de $n$ cargas.",
       },
@@ -488,7 +488,7 @@ export const PART_1: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-06.webp",
+        src: "/notes/fig/2-06.svg",
         num: "2.6",
         caption: "Capacidad entre conductores cargados.",
       },
@@ -515,7 +515,7 @@ export const PART_1: Section[] = [
           },
           {
             t: "fig",
-            src: "/notes/fig/2-07.webp",
+            src: "/notes/fig/2-07.svg",
             num: "2.7",
             caption: "Capacitor de placas paralelas.",
           },
@@ -533,7 +533,7 @@ export const PART_1: Section[] = [
           { t: "p", text: "Calcular la capacidad de un capacitor cilíndrico:" },
           {
             t: "fig",
-            src: "/notes/fig/2-08.webp",
+            src: "/notes/fig/2-08.svg",
             num: "2.8",
             caption: "Capacitor cilíndrico.",
           },
@@ -653,7 +653,7 @@ export const PART_1: Section[] = [
           },
           {
             t: "fig",
-            src: "/notes/fig/2-09.webp",
+            src: "/notes/fig/2-09.svg",
             num: "2.9",
             caption: "Capacitor de placas paralelas.",
           },

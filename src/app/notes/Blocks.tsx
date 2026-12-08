@@ -108,7 +108,7 @@ export function Blocks({ blocks }: { blocks: Block[] }): ReactNode {
               src={b.src}
               alt={`Figura ${b.num}: ${b.caption}`}
               loading="lazy"
-              className="max-h-[28rem] max-w-full rounded-md bg-white p-2"
+              className="h-auto max-h-[28rem] w-auto max-w-full rounded-md bg-white p-2"
             />
             <figcaption className="text-center text-sm text-zinc-600 dark:text-zinc-300">
               <span className="font-medium">Figura {b.num}.</span>{" "}

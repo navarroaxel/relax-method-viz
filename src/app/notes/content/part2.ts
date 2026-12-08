@@ -20,7 +20,7 @@ export const PART_2: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-10.webp",
+        src: "/notes/fig/2-10.svg",
         num: "2.10",
         caption: "Carga puntual frente a plano de tierra.",
       },
@@ -46,7 +46,7 @@ export const PART_2: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-11.webp",
+        src: "/notes/fig/2-11.svg",
         num: "2.11",
         caption: "Carga puntual e imagen.",
       },
@@ -80,7 +80,7 @@ export const PART_2: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-12.webp",
+        src: "/notes/fig/2-12.svg",
         num: "2.12",
         caption: "Cono a potencial frente a plano de tierra.",
       },
@@ -237,7 +237,7 @@ export const PART_2: Section[] = [
       { t: "p", text: r`Considerando $P$ sobre las líneas de carga:` },
       {
         t: "fig",
-        src: "/notes/fig/2-13.webp",
+        src: "/notes/fig/2-13.svg",
         num: "2.13",
         caption: "Esquema de la línea bifilar.",
       },
@@ -302,7 +302,7 @@ export const PART_2: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-14.webp",
+        src: "/notes/fig/2-14.svg",
         num: "2.14",
         caption: "Líneas equipotenciales de la línea bifilar.",
       },
@@ -325,7 +325,7 @@ export const PART_2: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-15.webp",
+        src: "/notes/fig/2-15.svg",
         num: "2.15",
         caption:
           "Esquema de la línea unifilar y equivalente por el método de las imágenes.",
@@ -354,7 +354,7 @@ export const PART_2: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-16.webp",
+        src: "/notes/fig/2-16.svg",
         num: "2.16",
         caption: "Hilo de guardia frente a plano de tierra y nube cargada.",
       },
@@ -389,7 +389,7 @@ export const PART_2: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-17.webp",
+        src: "/notes/fig/2-17.svg",
         num: "2.17",
         caption: "Pararrayos frente a plano de tierra y nube cargada.",
       },
@@ -468,7 +468,7 @@ export const PART_2: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-18.webp",
+        src: "/notes/fig/2-18.svg",
         num: "2.18",
         caption: "Grilla formada para cálculo mediante el método de Relax.",
       },
@@ -513,14 +513,14 @@ export const PART_2: Section[] = [
       { t: "eq", tex: r`\tau = 2aqE\operatorname{sin}(\theta).`, num: "2.7" },
       {
         t: "fig",
-        src: "/notes/fig/2-19.webp",
+        src: "/notes/fig/2-19.svg",
         num: "2.19",
         caption:
           "Material dieléctrico: a) sin polarización. b) dipolos alineados.",
       },
       {
         t: "fig",
-        src: "/notes/fig/2-20.webp",
+        src: "/notes/fig/2-20.svg",
         num: "2.20",
         caption: "Dipolo eléctrico en el seno de un campo eléctrico externo.",
       },
@@ -577,7 +577,7 @@ export const PART_2: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-21.webp",
+        src: "/notes/fig/2-21.svg",
         num: "2.21",
         caption:
           "a) Polarización de un material dieléctrico. b) Vector desplazamiento.",
@@ -618,7 +618,7 @@ export const PART_2: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/2-22.webp",
+        src: "/notes/fig/2-22.svg",
         num: "2.22",
         caption: "a) Volumen y superficie de cálculo, b) Camino de cálculo.",
       },

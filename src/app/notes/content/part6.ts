@@ -48,7 +48,7 @@ export const PART_6: Section[] = [
       { t: "h", id: "A.2.1", text: "Coordenadas ortogonales generales" },
       {
         t: "fig",
-        src: "/notes/fig/a-01.webp",
+        src: "/notes/fig/a-01.svg",
         num: "A.1",
         caption: "Coordenadas ortogonales generales.",
       },
@@ -79,7 +79,7 @@ dV &= h_1h_2h_3\,dq_1\,dq_2\,dq_3
       { t: "h", id: "A.2.2", text: "Coordenadas cartesianas" },
       {
         t: "fig",
-        src: "/notes/fig/a-02.webp",
+        src: "/notes/fig/a-02.svg",
         num: "A.2",
         caption: "Coordenadas cartesianas.",
       },
@@ -111,7 +111,7 @@ dV &= dx\,dy\,dz
       { t: "h", id: "A.2.3", text: "Coordenadas cilíndricas" },
       {
         t: "fig",
-        src: "/notes/fig/a-03.webp",
+        src: "/notes/fig/a-03.svg",
         num: "A.3",
         caption: "Coordenadas cilíndricas.",
       },
@@ -143,7 +143,7 @@ dV &= dx\,dy\,dz
       { t: "h", id: "A.2.4", text: "Coordenadas esféricas" },
       {
         t: "fig",
-        src: "/notes/fig/a-04.webp",
+        src: "/notes/fig/a-04.svg",
         num: "A.4",
         caption: "Coordenadas esféricas.",
       },

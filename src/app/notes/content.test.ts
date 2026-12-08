@@ -89,6 +89,7 @@ describe.each(Object.entries(PARTS))("notas — %s", (_name, sections) => {
       for (const b of walk(s.blocks)) {
         if (b.t === "fig") {
           expect(b.src.startsWith("/notes/fig/"), b.src).toBe(true);
+          expect(b.src.endsWith(".svg"), b.src).toBe(true);
           expect(existsSync(join("public", b.src)), b.src).toBe(true);
         }
         if (b.t === "eq") expect(b.tex.trim().length).toBeGreaterThan(0);

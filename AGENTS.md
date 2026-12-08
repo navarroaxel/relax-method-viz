@@ -122,7 +122,7 @@ Spanish-only transcription of the cátedra's "Electromagnetismo Clásico — Not
 
 - **Content** (`src/app/notes/content/part1..6.ts`, typed by `types.ts`): `Section[]` of `Block`s — `p` / `eq` (display KaTeX, optional printed number) / `h` (subsection) / `list` / `fig` / `table` / `box` (def, theorem, example, note) / `fn` (footnote). Text uses `$...$` inline KaTeX. `content/index.ts` holds `CHAPTERS` (ids `1`..`7`, `a`) and concatenates the parts in reading order. The preface is intentionally not included.
 - **Rendering**: `Blocks.tsx` renders with `katex.renderToString` on the server; `page.tsx` is the chapter index and `[chapter]/page.tsx` (`generateStaticParams`, `dynamicParams = false`) one page per chapter with a section TOC.
-- **Figures**: 51 crops of the PDF figures in `public/notes/fig/` named `<chapter>-<nn>.webp` (e.g. `2-05.webp`, `a-01.webp`); the caption is text in the `fig` block.
+- **Figures**: 51 vector SVGs cropped from the PDF figures (via `pdftocairo -svg`, viewBox fitted to the drawing, numbers rounded) in `public/notes/fig/`, named `<chapter>-<nn>.svg` (e.g. `2-05.svg`, `a-01.svg`); the caption is text in the `fig` block. Sized at 3 CSS px per PDF point.
 - **Fidelity**: transcribed as printed, including the book's typos (e.g. `q_2 = z` in A.2.2–A.2.4). `content.test.ts` checks balanced `$`, that all TeX compiles, unique ids and that every figure file exists.
 
 ## Lab pages (`/lab1`, `/lab2`)

@@ -98,7 +98,7 @@ const CH3: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/3-01.webp",
+        src: "/notes/fig/3-01.svg",
         num: "3.1",
         caption:
           "Corriente fluyendo fuera del volumen $V$ a través de su superficie $S$.",
@@ -229,7 +229,7 @@ const CH3: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/3-02.webp",
+        src: "/notes/fig/3-02.svg",
         num: "3.2",
         caption: "Flujo de corriente entre dos conductores.",
       },
@@ -439,7 +439,7 @@ const CH4: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/4-01.webp",
+        src: "/notes/fig/4-01.svg",
         num: "4.1",
         caption:
           "Densidad de corriente uniforme en un conductor y el potencial vectorial resultante.",
@@ -579,7 +579,7 @@ const CH4: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/4-02.webp",
+        src: "/notes/fig/4-02.svg",
         num: "4.2",
         caption: "Líneas equipotenciales magnéticos de la línea bifilar.",
       },
@@ -662,7 +662,7 @@ const CH4: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/4-03.webp",
+        src: "/notes/fig/4-03.svg",
         num: "4.3",
         caption: "Espiras acopladas magnéticamente.",
       },
@@ -751,7 +751,7 @@ const CH4: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/4-04.webp",
+        src: "/notes/fig/4-04.svg",
         num: "4.4",
         caption: "Fuerzas entre corrientes eléctricas.",
       },
@@ -779,7 +779,7 @@ const CH4: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/4-05.webp",
+        src: "/notes/fig/4-05.svg",
         num: "4.5",
         caption: "Fuerza y energía magnética.",
       },
@@ -847,7 +847,7 @@ const CH4: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/4-06.webp",
+        src: "/notes/fig/4-06.svg",
         num: "4.6",
         caption: "Lazo de corriente formando una espira elemental.",
       },
@@ -874,14 +874,14 @@ const CH4: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/4-07.webp",
+        src: "/notes/fig/4-07.svg",
         num: "4.7",
         caption:
           "Material con dipolos magnéticos el vector magnetización: a) al azar. b) alineados.",
       },
       {
         t: "fig",
-        src: "/notes/fig/4-08.webp",
+        src: "/notes/fig/4-08.svg",
         num: "4.8",
         caption:
           "a) Vista superior del material y los dipolos, b) Corriente equivalente.",
@@ -943,7 +943,7 @@ const CH4: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/4-09.webp",
+        src: "/notes/fig/4-09.svg",
         num: "4.9",
         caption: "a) Dominios magnéticos, b) Momentos magnéticos alineados.",
       },
@@ -980,7 +980,7 @@ const CH4: Section[] = [
       },
       {
         t: "fig",
-        src: "/notes/fig/4-10.webp",
+        src: "/notes/fig/4-10.svg",
         num: "4.10",
         caption: "a) Volumen y superficie de cálculo, b) Camino de cálculo.",
       },
