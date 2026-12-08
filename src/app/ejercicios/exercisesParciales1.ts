@@ -149,6 +149,70 @@ export const PARCIALES1: Exercise[] = [
     },
   },
   {
+    id: "p1-carga-hvdc",
+    group: "parciales1",
+    source: "1P 2023-07-10 · P1",
+    title: "Carga de una línea HVDC",
+    original: { V: 400, h: 15, a: 20 },
+    vary: (r) => ({
+      V: pick(r, [300, 400, 500]),
+      h: pick(r, [10, 15, 20]),
+      a: pick(r, [10, 20, 30]),
+    }),
+    statement: (p) =>
+      `Calcule la carga por unidad de longitud que posee una línea monopolar de extra alta tensión en corriente continua de $${p.V}\\,\\mathrm{kV}$, paralela a la tierra y situada a $${p.h}\\,\\mathrm{m}$ sobre ella. El radio del conductor es de $${p.a}\\,\\mathrm{mm}$.`,
+    strategy: {
+      prompt: "¿Cómo se relaciona la tensión de la línea con su carga?",
+      options: [
+        "Método de las imágenes: la línea y su imagen $-\\rho_L$ dan $V_A=\\frac{\\rho_L}{2\\pi\\varepsilon_0}\\ln\\frac{2h}{a}$ y se despeja $\\rho_L$",
+        "Con Gauss en un cilindro que encierra solo la línea, ignorando la tierra",
+        "Con la capacidad de un capacitor de placas paralelas entre línea y tierra",
+        "Imponiendo $E=0$ sobre el plano de tierra",
+      ],
+      explain:
+        "La tierra es un plano equipotencial $V=0$: la imagen $-\\rho_L$ a profundidad $h$ reproduce esa condición. Entre el conductor ($V_A$) y la tierra ($0$) queda $\\Delta V=\\frac{\\rho_L}{2\\pi\\varepsilon_0}\\ln\\frac{2h}{a}$.",
+    },
+    fields: (p) => {
+      const v = (p.V ?? 0) * 1e3;
+      const a = (p.a ?? 1) / 1000;
+      const h = p.h ?? 1;
+      return [
+        { label: "ρ_L", unit: "µC/m", value: lineChargePerM(v, a, h) * 1e6 },
+        {
+          label: "E en la superficie",
+          unit: "kV/mm",
+          value: lineSurfaceField(v, a, h) / 1e6,
+        },
+      ];
+    },
+    steps: (p) => {
+      const v = (p.V ?? 0) * 1e3;
+      const a = (p.a ?? 1) / 1000;
+      const h = p.h ?? 1;
+      const rho = lineChargePerM(v, a, h);
+      return [
+        {
+          hint: "Campo de una línea de carga (Gauss)",
+          tex: T`\oint_S\vec E\cdot d\vec s=\frac{Q}{\varepsilon_0}\;\Rightarrow\;E_r\,2\pi r\,l=\frac{\rho_L l}{\varepsilon_0}\;\Rightarrow\;E_r=\frac{\rho_L}{2\pi\varepsilon_0r}`,
+        },
+        {
+          hint: "Potencial de la línea con su imagen",
+          tex: T`V_P=\frac{\rho_L}{2\pi\varepsilon_0}\ln\frac{r_2}{r_1}=\frac{\rho_L}{2\pi\varepsilon_0}\ln\sqrt{\frac{x^2+(y+h)^2}{x^2+(y-h)^2}},\quad y\ge0`,
+          body: "$h$ es la altura de la línea; $r_1$ y $r_2$ son las distancias al conductor real y a su imagen.",
+        },
+        {
+          hint: "Potencial sobre la superficie del conductor ($h\\gg a$)",
+          tex: T`V_A=\frac{\rho_L}{2\pi\varepsilon_0}\ln\frac{2h}{a},\qquad V_B=0\ \text{(tierra)}`,
+        },
+        {
+          hint: "Se despeja la carga por unidad de longitud",
+          tex: T`\rho_L=\frac{2\pi\varepsilon_0V_A}{\ln(2h/a)}=${n(rho * 1e6)}\,\mu\mathrm{C/m}`,
+          body: `Equivale a ${n(rho * 1e3)} mC por kilómetro de línea.`,
+        },
+      ];
+    },
+  },
+  {
     id: "p1-bifilar",
     group: "parciales1",
     source: "1P 2018-06-04 · P3",

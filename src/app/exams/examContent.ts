@@ -169,7 +169,16 @@ export const EXAM_CONTENT: Record<string, ExamContent> = {
         "paralelos",
       ),
     ],
-    problems: [P("P1"), P("P2"), P("P3"), P("P4", "g36")],
+    problems: [
+      P("P1"),
+      P("P2"),
+      P(
+        "P3",
+        "g18",
+        "Este tema se tomaba en el 2P y hoy corresponde al 1P: potencia óhmica (ley de Joule).",
+      ),
+      P("P4", "g36"),
+    ],
   },
   "2p/2021-11-15": {
     theory: [

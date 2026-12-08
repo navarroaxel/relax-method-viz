@@ -60,6 +60,7 @@ describe("EXERCISES", () => {
     expect(get("g50")[1]?.value).toBeCloseTo(0.175, 3);
     expect(get("p1-radio-hvdc")[0]?.value).toBeCloseTo(17.95, 1);
     expect(get("p1-radio-hvdc")[1]?.value).toBeCloseTo(3.0, 1);
+    expect(get("p1-carga-hvdc")[0]?.value).toBeCloseTo(3.04, 2);
     expect(get("p1-espesor-aislacion")[1]?.value).toBeCloseTo(17.18, 2);
     expect(get("p1-perdidas-dielectrico")[1]?.value).toBeCloseTo(13.84, 2);
     expect(get("p1-conductor-finito")[0]?.value).toBeCloseTo(1795, -1);
