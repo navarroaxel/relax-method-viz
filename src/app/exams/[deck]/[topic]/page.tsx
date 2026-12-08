@@ -1,15 +1,15 @@
-import katex from "katex";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { SECTIONS } from "../../../notes/content";
 import { Rich } from "../../../notes/Blocks";
+import { EXAM_CONTENT } from "../../examContent";
+import { TheoryAnswer } from "../../TheoryAnswer";
 import { ExamExercises } from "../../ExamExercises";
+import { EXERCISES, type Exercise } from "../../../ejercicios/exercises";
 import { DATE_SLUG, EXAM_PAGES, getExam } from "../../exams";
 import { DECKS, type DeckId, getTopic, noteHref, TOPICS } from "../../theory";
-
-import "katex/dist/katex.min.css";
 
 type Params = Promise<{ deck: string; topic: string }>;
 
@@ -33,13 +33,6 @@ export async function generateMetadata({
   const t = getTopic(deck, topic);
   return t ? { title: `${t.card.title} · Teoría ${DECKS[t.deck].name}` } : {};
 }
-
-const tex = (src: string, display = false) =>
-  katex.renderToString(src, {
-    displayMode: display,
-    throwOnError: false,
-    strict: "ignore",
-  });
 
 const LINK = "text-blue-700 hover:underline dark:text-blue-300";
 
@@ -75,29 +68,7 @@ export default async function TopicPage({ params }: { params: Params }) {
         <h2 id="res" className="mb-2 text-lg font-semibold">
           Respuesta
         </h2>
-        <ol className="flex flex-col gap-3">
-          {t.card.steps.map((s, k) => (
-            <li
-              key={k}
-              className="rounded-lg border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900"
-            >
-              <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
-                {k + 1}. <Rich text={s.hint} />
-              </p>
-              {s.body && (
-                <p className="mt-1">
-                  <Rich text={s.body} />
-                </p>
-              )}
-              {s.tex && (
-                <div
-                  className="mt-1 overflow-x-auto text-center"
-                  dangerouslySetInnerHTML={{ __html: tex(s.tex, true) }}
-                />
-              )}
-            </li>
-          ))}
-        </ol>
+        <TheoryAnswer card={t.card} />
       </section>
 
       {t.notes.length > 0 && (
@@ -154,6 +125,7 @@ function ExamView({ deck, slug }: { deck: string; slug: string }) {
   const prev = list[i + 1]; // la lista va del más reciente al más antiguo
   const next = list[i - 1];
   const d = DECKS[exam.deck];
+  const content = EXAM_CONTENT[`${exam.deck}/${exam.slug}`];
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-5 px-4 py-8">
       <header>
@@ -175,7 +147,95 @@ function ExamView({ deck, slug }: { deck: string; slug: string }) {
         </p>
       </header>
 
-      <ExamExercises ids={exam.items.map((e) => e.id)} />
+      {content ? (
+        <>
+          <section aria-labelledby="teoria" className="flex flex-col gap-4">
+            <h2 id="teoria" className="text-lg font-semibold">
+              Teoría
+            </h2>
+            {content.theory.map((t) => {
+              const topic = getTopic(exam.deck, t.topic);
+              if (!topic) return null;
+              return (
+                <article
+                  key={t.id}
+                  className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+                >
+                  <p className="font-medium">
+                    <span className="mr-2 text-zinc-400">{t.id})</span>
+                    {t.prompt}
+                  </p>
+                  <details className="mt-3">
+                    <summary className="cursor-pointer text-sm font-medium text-blue-700 dark:text-blue-300">
+                      Ver respuesta
+                    </summary>
+                    <div className="mt-3">
+                      <TheoryAnswer card={topic.card} />
+                    </div>
+                  </details>
+                  <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                    <Link
+                      href={`/exams/${exam.deck}/${topic.slug}`}
+                      className={LINK}
+                    >
+                      Tema completo →
+                    </Link>
+                    {topic.notes.map((n) => (
+                      <Link
+                        key={n.section}
+                        href={noteHref(n.section)}
+                        className={LINK}
+                      >
+                        Fuente: notas {n.section} →
+                      </Link>
+                    ))}
+                  </p>
+                </article>
+              );
+            })}
+          </section>
+
+          <section aria-labelledby="practica" className="flex flex-col gap-4">
+            <h2 id="practica" className="text-lg font-semibold">
+              Práctica
+            </h2>
+            {content.problems.map((p) => {
+              const own = exam.items.find((e) => pOf(e, exam.slug) === p.id);
+              const guide = p.guide
+                ? EXERCISES.find((e) => e.id === p.guide)
+                : undefined;
+              return (
+                <div key={p.id} className="flex flex-col gap-2">
+                  <h3 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400">
+                    {p.id}
+                  </h3>
+                  {own ? (
+                    <ExamExercises ids={[own.id]} />
+                  ) : guide ? (
+                    <Link
+                      href={`/ejercicios#${guide.group}/${guide.id}`}
+                      className="rounded-xl border border-zinc-200 bg-white p-4 hover:border-blue-400 dark:border-zinc-800 dark:bg-zinc-900"
+                    >
+                      <span className="font-medium">{guide.title}</span>
+                      <span className="mt-1 block text-sm text-zinc-600 dark:text-zinc-300">
+                        Se resuelve en la guía (ejercicio{" "}
+                        {guide.source.replace("Guía · ", "")}).
+                        {p.note ? ` ${p.note}` : ""} →
+                      </span>
+                    </Link>
+                  ) : (
+                    <p className="text-sm text-zinc-500">
+                      Todavía sin resolver.
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </section>
+        </>
+      ) : (
+        <ExamExercises ids={exam.items.map((e) => e.id)} />
+      )}
 
       <nav className="flex justify-between gap-4 border-t border-zinc-200 pt-4 text-sm dark:border-zinc-800">
         {prev ? (
@@ -196,4 +256,9 @@ function ExamView({ deck, slug }: { deck: string; slug: string }) {
       </nav>
     </main>
   );
+}
+
+/** «P4» del examen `iso` según el `source` del ejercicio («… 2023-07-10 · P3»). */
+function pOf(e: Exercise, iso: string): string | undefined {
+  return new RegExp(`${iso} · (P\\d)`).exec(e.source)?.[1];
 }

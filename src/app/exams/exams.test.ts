@@ -47,3 +47,23 @@ describe("exam pages", () => {
     }
   });
 });
+
+import { EXAM_CONTENT } from "./examContent";
+import { getTopic } from "./theory";
+
+describe("full exam content", () => {
+  for (const [key, c] of Object.entries(EXAM_CONTENT)) {
+    const [deck, slug] = key.split("/") as ["1p" | "2p", string];
+    it(`${key}: exam exists, theory topics exist, guide ids exist`, () => {
+      expect(EXAM_PAGES[deck].some((x) => x.slug === slug)).toBe(true);
+      for (const t of c.theory)
+        expect(getTopic(deck, t.topic), t.id).toBeDefined();
+      for (const p of c.problems)
+        if (p.guide)
+          expect(
+            EXERCISES.some((e) => e.id === p.guide),
+            p.id,
+          ).toBe(true);
+    });
+  }
+});
