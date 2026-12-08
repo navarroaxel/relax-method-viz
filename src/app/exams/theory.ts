@@ -1,13 +1,5 @@
-import {
-  CARDS as CARDS_1P,
-  QUIZ as QUIZ_1P,
-} from "../electrostatica-teoria/content";
-import {
-  CARDS as CARDS_2P,
-  QUIZ as QUIZ_2P,
-  type Card,
-  type QuizQuestion,
-} from "../magnetismo-teoria/content";
+import { CARDS as CARDS_1P } from "../electrostatica-teoria/content";
+import { CARDS as CARDS_2P, type Card } from "../magnetismo-teoria/content";
 
 export type DeckId = "1p" | "2p";
 
@@ -20,7 +12,6 @@ export interface Topic {
   deck: DeckId;
   slug: string;
   card: Card;
-  questions: QuizQuestion[];
   notes: NoteRef[];
 }
 
@@ -65,19 +56,18 @@ const NOTES: Record<DeckId, Record<string, string[]>> = {
   },
 };
 
-function build(deck: DeckId, cards: Card[], quiz: QuizQuestion[]): Topic[] {
+function build(deck: DeckId, cards: Card[]): Topic[] {
   return cards.map((card) => ({
     deck,
     slug: card.id,
     card,
-    questions: quiz.filter((q) => q.cardId === card.id),
     notes: (NOTES[deck][card.id] ?? []).map((section) => ({ section })),
   }));
 }
 
 export const TOPICS: Record<DeckId, Topic[]> = {
-  "1p": build("1p", CARDS_1P, QUIZ_1P),
-  "2p": build("2p", CARDS_2P, QUIZ_2P),
+  "1p": build("1p", CARDS_1P),
+  "2p": build("2p", CARDS_2P),
 };
 
 export const NOTES_MAP = NOTES;

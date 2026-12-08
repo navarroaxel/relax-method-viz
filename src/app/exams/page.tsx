@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { byExam } from "../ejercicios/examGroups";
 import { EXERCISES } from "../ejercicios/exercises";
+import { Rich } from "../notes/Blocks";
 import { DECKS, type DeckId, TOPICS } from "./theory";
 
 export const metadata: Metadata = {
@@ -51,9 +52,8 @@ export default function ExamsIndex() {
                   className={CARD}
                 >
                   <h4 className="font-semibold">{t.card.title}</h4>
-                  <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-300">
-                    {t.questions.length}{" "}
-                    {t.questions.length === 1 ? "pregunta" : "preguntas"}
+                  <p className="mt-1 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-300">
+                    <Rich text={t.card.question} />
                   </p>
                 </Link>
               ))}

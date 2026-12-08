@@ -20,10 +20,5 @@ describe("exams theory topics", () => {
       for (const k of Object.keys(NOTES_MAP[deck]))
         expect(ids.has(k), k).toBe(true);
     });
-    it(`${deck}: every quiz question belongs to a topic`, () => {
-      expect(
-        TOPICS[deck].reduce((n, t) => n + t.questions.length, 0),
-      ).toBeGreaterThan(0);
-    });
   }
 });
