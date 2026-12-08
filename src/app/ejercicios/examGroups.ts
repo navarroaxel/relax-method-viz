@@ -1,38 +1,52 @@
 import type { Exercise } from "./exercises";
 
-/** Parciales: «1P 2024-12-09 · P4 / …» → «1P · 9/12/2024». Guía: sin rótulo. */
-export function examLabel(e: Exercise): string | undefined {
-  const m = /^(\dP) (\d{4})-(\d{2})-(\d{2})/.exec(e.source);
-  return m ? `${m[1]} · ${Number(m[4])}/${Number(m[3])}/${m[2]}` : undefined;
+const ISO_DATES = /\d{4}-\d{2}-\d{2}/g;
+
+/**
+ * Fechas de los exámenes que nombra el ejercicio. Un mismo ejercicio puede
+ * figurar en varios: «1P 2024-12-09 · P4 / 2023-07-10 · P3».
+ */
+export const examDates = (e: Exercise): string[] =>
+  e.source.match(ISO_DATES) ?? [];
+
+/** «1P · 9/12/2024» a partir de la fecha ISO y el parcial del ejercicio. */
+function labelFor(e: Exercise, iso: string): string {
+  const [y, m, d] = iso.split("-");
+  return `${e.group === "parciales1" ? "1P" : "2P"} · ${Number(d)}/${Number(m)}/${y}`;
 }
 
-const isoDate = (e: Exercise) => /\d{4}-\d{2}-\d{2}/.exec(e.source)?.[0] ?? "";
-
-/** Agrupa (conservando el orden) por examen; los más recientes primero. */
+/**
+ * Agrupa por examen: un ejercicio entra en el grupo de cada fecha que nombra.
+ * Solo devuelve exámenes con fecha; los más recientes primero.
+ */
 export function byExam(
   list: Exercise[],
-): { label?: string; slug?: string; items: Exercise[] }[] {
-  const out: { label?: string; slug?: string; items: Exercise[] }[] = [];
+): { label: string; slug: string; items: Exercise[] }[] {
+  const out = new Map<
+    string,
+    { label: string; slug: string; items: Exercise[] }
+  >();
   for (const e of list) {
-    const label = examLabel(e);
-    const g = out.find((x) => x.label === label);
-    if (g) g.items.push(e);
-    else out.push({ label, slug: isoDate(e) || undefined, items: [e] });
+    for (const iso of examDates(e)) {
+      const g = out.get(iso) ?? {
+        label: labelFor(e, iso),
+        slug: iso,
+        items: [],
+      };
+      if (!g.items.includes(e)) g.items.push(e);
+      out.set(iso, g);
+    }
   }
-  return out.some((g) => g.label)
-    ? out.sort((a, b) =>
-        isoDate(b.items[0]!).localeCompare(isoDate(a.items[0]!)),
-      )
-    : out;
+  return [...out.values()].sort((a, b) => b.slug.localeCompare(a.slug));
 }
 
 /** Parcial del ejercicio: «1p» (electrostática) o «2p» (electromagnetismo). */
 export const examDeck = (e: Exercise): "1p" | "2p" | undefined =>
   e.group === "parciales1" ? "1p" : e.group === "parciales" ? "2p" : undefined;
 
-/** Ruta de la página del examen al que pertenece el ejercicio. */
+/** Página canónica del ejercicio: la del primer examen que nombra. */
 export function examHref(e: Exercise): string | undefined {
   const deck = examDeck(e);
-  const date = isoDate(e);
+  const date = examDates(e)[0];
   return deck && date ? `/exams/${deck}/${date}` : undefined;
 }

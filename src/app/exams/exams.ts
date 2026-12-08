@@ -22,14 +22,9 @@ export const EXAM_PAGES: Record<DeckId, ExamPage[]> = {
 };
 
 function build(deck: DeckId): ExamPage[] {
-  return byExam(EXERCISES.filter((e) => e.group === GROUP_OF[deck]))
-    .filter((g) => g.slug && g.label)
-    .map((g) => ({
-      deck,
-      slug: g.slug as string,
-      label: g.label as string,
-      items: g.items,
-    }));
+  return byExam(EXERCISES.filter((e) => e.group === GROUP_OF[deck])).map(
+    (g) => ({ deck, slug: g.slug, label: g.label, items: g.items }),
+  );
 }
 
 export const DATE_SLUG = /^\d{4}-\d{2}-\d{2}$/;
