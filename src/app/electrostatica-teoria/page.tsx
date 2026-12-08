@@ -20,6 +20,7 @@ export default function Page() {
         quiz: QUIZ,
         orders: ORDER_EXERCISES,
         pairSets: PAIR_SETS,
+        examsHref: "/exams#h-parciales1",
         storageKey: "relax-viz:teoria1p-boxes",
       }}
     />

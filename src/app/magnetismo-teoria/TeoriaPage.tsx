@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   createContext,
   useCallback,
@@ -40,14 +41,9 @@ const BTN_PRIMARY =
   "rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-40";
 const BODY = "text-sm leading-relaxed text-zinc-600 dark:text-zinc-300";
 
-type Mode = "summary" | "cards" | "quiz" | "order" | "match";
+type Mode = "cards" | "quiz" | "order" | "match";
 
 const MODES: { id: Mode; label: string; help: string }[] = [
-  {
-    id: "summary",
-    label: "Resumen",
-    help: "Todos los enunciados con su resolución completa, para leer o imprimir. Para practicar de memoria usá las tarjetas.",
-  },
   {
     id: "cards",
     label: "Tarjetas",
@@ -248,36 +244,6 @@ function Flashcards({ boxes }: { boxes: Boxes }) {
           </div>
         )}
       </section>
-    </div>
-  );
-}
-
-function Summary() {
-  const { cards } = useDeck();
-  return (
-    <div className="flex flex-col gap-3">
-      {cards.map((c) => (
-        <section key={c.id} className={`${CARD} flex flex-col gap-2`}>
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-            {c.question}
-          </h2>
-          <ol className="flex flex-col gap-2">
-            {c.steps.map((st, i) => (
-              <li key={i}>
-                <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  {i + 1}. <Rich text={st.hint} />
-                </div>
-                {st.tex && <Tex tex={st.tex} block />}
-                {st.body && (
-                  <p className={BODY}>
-                    <Rich text={st.body} />
-                  </p>
-                )}
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
     </div>
   );
 }
@@ -696,10 +662,9 @@ function TeoriaContent() {
   const { getBoxes, getServerBoxes, saveBoxes, subscribeBoxes } =
     getProgressStore(deck.storageKey);
   const boxes = useSyncExternalStore(subscribeBoxes, getBoxes, getServerBoxes);
-  const [mode, setMode] = useState<Mode>("summary");
+  const [mode, setMode] = useState<Mode>("cards");
   const modes = MODES.filter(
     (m) =>
-      m.id === "summary" ||
       m.id === "cards" ||
       (m.id === "quiz" && deck.quiz.length > 0) ||
       (m.id === "order" && orders.length > 0) ||
@@ -725,6 +690,19 @@ function TeoriaContent() {
         </div>
         <p className={BODY}>
           {deck.intro} Tu progreso se guarda en este navegador.
+          {deck.examsHref && (
+            <>
+              {" "}
+              Para leer la teoría por tema, andá a{" "}
+              <Link
+                href={deck.examsHref}
+                className="text-blue-700 hover:underline dark:text-blue-300"
+              >
+                Exámenes
+              </Link>
+              .
+            </>
+          )}
         </p>
         <div className="flex items-center gap-3">
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
@@ -766,7 +744,6 @@ function TeoriaContent() {
       </nav>
       <p className={BODY}>{current?.help}</p>
 
-      {mode === "summary" && <Summary />}
       {mode === "cards" && <Flashcards boxes={boxes} />}
       {mode === "order" && exercise && (
         <>
