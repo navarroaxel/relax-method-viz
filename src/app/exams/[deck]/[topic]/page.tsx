@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 
 import { SECTIONS } from "../../../notes/content";
 import { Rich } from "../../../notes/Blocks";
+import { ExamExercises } from "../../ExamExercises";
+import { DATE_SLUG, EXAM_PAGES, getExam } from "../../exams";
 import { DECKS, type DeckId, getTopic, noteHref, TOPICS } from "../../theory";
 
 import "katex/dist/katex.min.css";
@@ -14,9 +16,10 @@ type Params = Promise<{ deck: string; topic: string }>;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return (Object.keys(TOPICS) as DeckId[]).flatMap((deck) =>
-    TOPICS[deck].map((t) => ({ deck, topic: t.slug })),
-  );
+  return (Object.keys(TOPICS) as DeckId[]).flatMap((deck) => [
+    ...TOPICS[deck].map((t) => ({ deck, topic: t.slug })),
+    ...EXAM_PAGES[deck].map((x) => ({ deck, topic: x.slug })),
+  ]);
 }
 
 export async function generateMetadata({
@@ -25,6 +28,8 @@ export async function generateMetadata({
   params: Params;
 }): Promise<Metadata> {
   const { deck, topic } = await params;
+  const exam = getExam(deck, topic);
+  if (exam) return { title: `Parcial ${exam.label}` };
   const t = getTopic(deck, topic);
   return t ? { title: `${t.card.title} · Teoría ${DECKS[t.deck].name}` } : {};
 }
@@ -40,6 +45,7 @@ const LINK = "text-blue-700 hover:underline dark:text-blue-300";
 
 export default async function TopicPage({ params }: { params: Params }) {
   const { deck, topic } = await params;
+  if (DATE_SLUG.test(topic)) return <ExamView deck={deck} slug={topic} />;
   const t = getTopic(deck, topic);
   if (!t) notFound();
   const list = TOPICS[t.deck];
@@ -135,6 +141,58 @@ export default async function TopicPage({ params }: { params: Params }) {
             className={`${LINK} text-right`}
           >
             {next.card.title} →
+          </Link>
+        )}
+      </nav>
+    </main>
+  );
+}
+
+function ExamView({ deck, slug }: { deck: string; slug: string }) {
+  const exam = getExam(deck, slug);
+  if (!exam) notFound();
+  const list = EXAM_PAGES[exam.deck];
+  const i = list.indexOf(exam);
+  const prev = list[i + 1]; // la lista va del más reciente al más antiguo
+  const next = list[i - 1];
+  const d = DECKS[exam.deck];
+  return (
+    <main className="mx-auto flex w-full max-w-4xl flex-col gap-5 px-4 py-8">
+      <header>
+        <p className="text-xs tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+          <Link href="/exams" className="hover:underline">
+            Exámenes
+          </Link>{" "}
+          · Parcial {d.name} · {d.subject}
+        </p>
+        <h1 className="mt-1 text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
+          {exam.label.replace(" · ", " ")}
+        </h1>
+        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          {exam.items.length}{" "}
+          {exam.items.length === 1
+            ? "problema resuelto"
+            : "problemas resueltos"}
+          . Cambiá los datos, resolvelo y comprobá el resultado.
+        </p>
+      </header>
+
+      <ExamExercises ids={exam.items.map((e) => e.id)} />
+
+      <nav className="flex justify-between gap-4 border-t border-zinc-200 pt-4 text-sm dark:border-zinc-800">
+        {prev ? (
+          <Link href={`/exams/${exam.deck}/${prev.slug}`} className={LINK}>
+            ← {prev.label.replace(" · ", " ")}
+          </Link>
+        ) : (
+          <span />
+        )}
+        {next && (
+          <Link
+            href={`/exams/${exam.deck}/${next.slug}`}
+            className={`${LINK} text-right`}
+          >
+            {next.label.replace(" · ", " ")} →
           </Link>
         )}
       </nav>

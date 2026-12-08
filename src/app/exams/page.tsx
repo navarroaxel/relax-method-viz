@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { byExam } from "../ejercicios/examGroups";
-import { EXERCISES } from "../ejercicios/exercises";
 import { Rich } from "../notes/Blocks";
+import { EXAM_PAGES } from "./exams";
 import { DECKS, type DeckId, TOPICS } from "./theory";
 
 export const metadata: Metadata = {
@@ -32,7 +31,7 @@ export default function ExamsIndex() {
       </p>
 
       {PARTIALS.map((p) => {
-        const exams = byExam(EXERCISES.filter((e) => e.group === p.id));
+        const exams = EXAM_PAGES[p.deck];
         return (
           <section key={p.id} className="mt-8" aria-labelledby={`h-${p.id}`}>
             <h2
@@ -71,16 +70,15 @@ export default function ExamsIndex() {
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {exams.map((x) => {
-                const first = x.items[0]!;
                 return (
                   <Link
-                    key={x.label}
-                    href={`/ejercicios#${p.id}/${first.id}`}
+                    key={x.slug}
+                    href={`/exams/${p.deck}/${x.slug}`}
                     className={CARD}
                   >
                     <div className="flex items-baseline justify-between gap-3">
                       <h3 className="text-xl font-semibold">
-                        {x.label?.replace(" · ", " ")}
+                        {x.label.replace(" · ", " ")}
                       </h3>
                       <span className="shrink-0 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
                         {x.items.length}{" "}

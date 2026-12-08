@@ -11,17 +11,28 @@ const isoDate = (e: Exercise) => /\d{4}-\d{2}-\d{2}/.exec(e.source)?.[0] ?? "";
 /** Agrupa (conservando el orden) por examen; los más recientes primero. */
 export function byExam(
   list: Exercise[],
-): { label?: string; items: Exercise[] }[] {
-  const out: { label?: string; items: Exercise[] }[] = [];
+): { label?: string; slug?: string; items: Exercise[] }[] {
+  const out: { label?: string; slug?: string; items: Exercise[] }[] = [];
   for (const e of list) {
     const label = examLabel(e);
     const g = out.find((x) => x.label === label);
     if (g) g.items.push(e);
-    else out.push({ label, items: [e] });
+    else out.push({ label, slug: isoDate(e) || undefined, items: [e] });
   }
   return out.some((g) => g.label)
     ? out.sort((a, b) =>
         isoDate(b.items[0]!).localeCompare(isoDate(a.items[0]!)),
       )
     : out;
+}
+
+/** Parcial del ejercicio: «1p» (electrostática) o «2p» (electromagnetismo). */
+export const examDeck = (e: Exercise): "1p" | "2p" | undefined =>
+  e.group === "parciales1" ? "1p" : e.group === "parciales" ? "2p" : undefined;
+
+/** Ruta de la página del examen al que pertenece el ejercicio. */
+export function examHref(e: Exercise): string | undefined {
+  const deck = examDeck(e);
+  const date = isoDate(e);
+  return deck && date ? `/exams/${deck}/${date}` : undefined;
 }
