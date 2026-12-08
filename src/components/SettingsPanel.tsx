@@ -45,8 +45,9 @@ const segBtn = (active: boolean) =>
   }`;
 
 interface SettingsPanelProps {
-  mode: SimMode;
-  onModeChange: (m: SimMode) => void;
+  /** Simulator mode switch; omitted on pages without a simulator. */
+  mode?: SimMode;
+  onModeChange?: (m: SimMode) => void;
 }
 
 export function SettingsPanel({ mode, onModeChange }: SettingsPanelProps) {
@@ -101,31 +102,39 @@ export function SettingsPanel({ mode, onModeChange }: SettingsPanelProps) {
 
       {open && (
         <div className="absolute top-full right-0 z-50 mt-1 w-60 space-y-3 rounded-lg border border-zinc-200 bg-white p-3 shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
-          <div>
-            <p className="mb-2 text-[10px] font-semibold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
-              {t("settings.section_display")}
-            </p>
+          {mode && onModeChange && (
+            <div>
+              <p className="mb-2 text-[10px] font-semibold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
+                {t("settings.section_display")}
+              </p>
 
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-zinc-600 dark:text-zinc-300">
-                {t("settings.mode_label")}
-              </span>
-              <div className="flex overflow-hidden rounded-md border border-zinc-300 dark:border-zinc-700">
-                {(["2d", "3d"] as const).map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => onModeChange(m)}
-                    className={segBtn(mode === m)}
-                  >
-                    {m === "2d" ? t("mode.2d") : t("mode.3d")}
-                  </button>
-                ))}
+              <div className="flex items-center justify-between">
+                <span className="text-xs text-zinc-600 dark:text-zinc-300">
+                  {t("settings.mode_label")}
+                </span>
+                <div className="flex overflow-hidden rounded-md border border-zinc-300 dark:border-zinc-700">
+                  {(["2d", "3d"] as const).map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => onModeChange(m)}
+                      className={segBtn(mode === m)}
+                    >
+                      {m === "2d" ? t("mode.2d") : t("mode.3d")}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
+          )}
 
-          <div className="border-t border-zinc-200 pt-3 dark:border-zinc-700">
+          <div
+            className={
+              mode
+                ? "border-t border-zinc-200 pt-3 dark:border-zinc-700"
+                : undefined
+            }
+          >
             <p className="mb-2 text-[10px] font-semibold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
               {t("settings.section_interface")}
             </p>

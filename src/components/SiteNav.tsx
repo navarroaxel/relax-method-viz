@@ -21,7 +21,10 @@ const GROUPS: Group[] = [
   {
     es: "",
     en: "",
-    items: [{ href: "/", es: "Simulador", en: "Simulator" }],
+    items: [
+      { href: "/", es: "Inicio", en: "Home" },
+      { href: "/simulator", es: "Simulador", en: "Simulator" },
+    ],
   },
   {
     es: "Teoría",
@@ -42,11 +45,14 @@ const GROUPS: Group[] = [
   {
     es: "",
     en: "",
-    items: [{ href: "/ejercicios", es: "Ejercicios", en: "Exercises" }],
+    items: [
+      { href: "/notes", es: "Notas de clase", en: "Class notes" },
+      { href: "/ejercicios", es: "Ejercicios", en: "Exercises" },
+    ],
   },
   {
-    es: "Laboratorios",
-    en: "Labs",
+    es: "",
+    en: "",
     items: [
       { href: "/lab1", es: "Lab 1", en: "Lab 1" },
       { href: "/lab2", es: "Lab 2", en: "Lab 2" },
